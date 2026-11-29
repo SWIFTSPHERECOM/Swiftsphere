@@ -18,7 +18,6 @@ input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%
 .checkout-bar{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:2px solid #D4AF37;padding:12px;text-align:center;z-index:20}
 .checkout-bar button{width:95%;max-width:400px;padding:14px;font-size:16px;background:#FFD700;color:#000;border:2px solid #fff;box-shadow:0 0 15px #D4AF37}
 .star-btn{background:#222;color:#FFD700;border:1px solid #D4AF37;padding:6px 10px;margin:5px 0}
-.sold{color:#ff9d00;font-size:12px;font-weight:bold}
 .delivery{color:#4CAF50;font-size:12px;font-weight:bold}
 .stock{font-size:12px;font-weight:bold;padding:4px 8px;border-radius:20px;display:inline-block;margin:4px 0}
 .stock-in{background:#0a3d1a;color:#4CAF50;border:1px solid #4CAF50}
@@ -117,7 +116,7 @@ document.getElementById('grid').innerHTML=L.map((x)=>{
  else if(x.st=='New Arrival'){btn=`<button style="background:#FFD700" onclick="window.open('https://wa.me/2348103728199?text='+encodeURIComponent('Hello SwiftSphere, I want to RESERVE this New Arrival: ${x.n} - ₦${x.p} - FULL PAYMENT BEFORE DELIVERY'))">🔔 Reserve Now</button>`;}
  else{btn=`<button onclick="addToCart(${i})">Add to Cart</button>`;}
  let deliveryText = x.st=='Pre-Order' ? '📦 Pre-Order - Arrives in 2-3 Days' : x.st=='New Arrival' ? '🆕 New Arrival - Reserve Before It Finishes' : '⚡ Fast Worldwide Delivery';
- return `<div class="card">${x.img.includes('data:video')||x.img.includes('.mp4')?`<video src="${x.img}" controls muted playsinline></video>`:`<img src="${x.img}">`}<div class="p"><b>${x.n}</b><br><small>${x.c}</small><br><b>₦${x.p}</b><br>${stockBadge(x.st)}<br><span class="pod">💳 Full Payment Before Delivery</span><br><span class="delivery">${deliveryText}</span><br><span class="sold">🔥 ${x.sold||0} people have bought this</span><br><button class="star-btn" onclick="rateStar(${i})">⭐ ${x.stars||0} - Tap to Rate</button><br>${btn}</div></div>`;
+ return `<div class="card">${x.img.includes('data:video')||x.img.includes('.mp4')?`<video src="${x.img}" controls muted playsinline></video>`:`<img src="${x.img}">`}<div class="p"><b>${x.n}</b><br><small>${x.c}</small><br><b>₦${x.p}</b><br>${stockBadge(x.st)}<br><span class="pod">💳 Full Payment Before Delivery</span><br><span class="delivery">${deliveryText}</span><br><button class="star-btn" onclick="rateStar(${i})">⭐ ${x.stars||0} - Tap to Rate</button><br>${btn}</div></div>`;
 }).join('')||'<p>No product in this category yet.</p>';
 }
 render();
