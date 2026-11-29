@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>SwiftSphere - Everything You Need, Delivered Swiftly</title><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23D4AF37'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='black' font-weight='bold'>S</text></svg>"><style>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>SwiftSphere - Everything You Need, Delivered Swiftly</title><link rel="icon" href="data:image/svg+xml,[STRIPPED]"><style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#111;color:#fff;padding-bottom:90px}
 header{background:#000;color:#D4AF37;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:2px solid #D4AF37}
 header b{font-size:22px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -32,13 +32,9 @@ input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%
 .about p{font-size:13px;color:#ccc;line-height:1.6;margin:4px 0}
 </style></head><body>
 <header><div id="logo" style="display:flex;align-items:center;gap:8px"><div class="logoimg">S</div><div><b>SWIFTSPHERE</b><small>Everything You Need, Delivered Swiftly</small></div></div><div><button onclick="dark()">🌙</button> <button onclick="showFav()">❤️ <span id="fc">0</span></button></div></header>
-
 <div class="banner"><h2>SHOP FAST, DELIVERED WORLDWIDE</h2><p>Black + Gold Premium Store</p><input id="q" oninput="render()" placeholder="🔍 Search products..."></div>
-
 <div class="flashbar" id="flashBar" style="display:none"><b>🔥 BLACK FRIDAY FLASH SALE 🔥</b><br><span style="font-size:13px">Sale Ends In:</span><br><span id="flashTimer">12 : 00 : 00</span><br><span style="font-size:12px">Hurry! Prices Will Return To Normal After The Timer Ends</span><br><span class="pod" style="margin-top:6px">💳 FULL PAYMENT REQUIRED BEFORE DELIVERY</span></div>
-
 <div class="about"><h3>⭐ About SwiftSphere</h3><p><b>SwiftSphere</b> is your trusted online store for quality gadgets, fashion, beauty, home essentials and cars at affordable prices.</p><p>We deliver <b>fast and securely to customers worldwide.</b> Every order is carefully packaged and shipped with tracking.</p><p><b>💳 Payment Policy:</b> Full payment is required before your order is shipped. Your order will be processed immediately after payment is confirmed.</p><p><b>🚚 Delivery Fee:</b> Please note, product prices do not include delivery fee. Delivery fee depends on your location and will be confirmed on WhatsApp before payment.</p><p>🚀 Fast Worldwide Delivery &nbsp;|&nbsp; ✅ Trusted Seller &nbsp;|&nbsp; 💬 WhatsApp: 0810 372 8199</p></div>
-
 <div style="padding:0 12px"><b id="catTap">Categories:</b><br>
 <button class="catbtn" onclick="setCat('All')">All</button>
 <button class="catbtn" onclick="setCat('Tech')">Tech</button>
@@ -48,25 +44,26 @@ input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%
 <button class="catbtn" onclick="setCat('Home & Kitchen')">Home & Kitchen</button>
 <button class="catbtn" onclick="setCat('Cars')">🚗 Cars</button>
 </div>
-
 <div id="title" style="padding:12px;font-weight:bold;color:#D4AF37">🛍️ All Products</div>
 <div id="grid" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 10px"></div>
 <div class="checkout-bar"><button onclick="checkout()">🛒 Checkout via WhatsApp (<span id="cc">0</span>) - 💳 Pay Full Before Delivery</button></div>
-
 <div class="modal" id="loginM"><div class="box"><h3 style="color:#D4AF37">Admin Login</h3><input id="pw" type="password" placeholder="Enter Password"><button onclick="login()">Login</button> <button class="ghost" onclick="hide('loginM')">Close</button></div></div>
-
 <div class="modal" id="adminM"><div class="box"><h3 style="color:#D4AF37">Admin Dashboard</h3>
 <div style="border:1px solid #ff0000;border-radius:10px;padding:10px;margin-bottom:10px"><b style="color:#ff4444">🔥 BLACK FRIDAY CONTROL - ADMIN ONLY</b><br><label style="font-size:12px;color:#D4AF37">How long will the sale last?</label><select id="saleHours"><option value="0.5">30 Minutes</option><option value="1">1 Hour</option><option value="3">3 Hours</option><option value="12" selected>12 Hours</option><option value="24">24 Hours - Full Day</option></select><button onclick="startSale()" style="background:#ff0000;color:#fff">▶️ START Flash Sale</button> <button class="ghost" onclick="stopSale()">⏹️ STOP Flash Sale</button></div>
 <input id="n" placeholder="Product Name"><input id="p" type="number" placeholder="Price ₦"><input id="img" placeholder="Image Link (or leave empty)">
- <input type="file" id="f" accept="image/*,video/*">
+<input type="file" id="f" accept="image/*,video/*">
 <select id="c"><option>Tech</option><option>Beauty</option><option>Clothes & Shoes</option><option>Baby Stuff & Toys</option><option>Home & Kitchen</option><option>Cars</option></select>
 <label style="font-size:12px;color:#D4AF37">Stock Status:</label>
 <select id="st"><option value="In Stock">✅ In Stock - Available Now</option><option value="New Arrival">🆕 New Arrival - Just Arrived</option><option value="Pre-Order">📦 Pre-Order - Order First</option></select>
-<button onclick="addP()">+ Add Product</button><button class="ghost" onclick="hide('adminM')">Close</button><div id="alist"></div></div></div>
-
+<button onclick="addP()">+ Add Product</button>
+<button onclick="exportProducts()" style="background:#fff;color:#000;margin-top:6px">📋 COPY FOR GITHUB - Make Everybody See Am</button>
+<p style="font-size:11px;color:#aaa">After you add product, press COPY FOR GITHUB, then paste am inside your index.html where you see DEFAULT_PRODUCTS, then upload to GitHub.</p>
+<button class="ghost" onclick="hide('adminM')">Close</button><div id="alist"></div></div></div>
 <script>
-let P=JSON.parse(localStorage.getItem('sp4')||'[]');
-if(!P.length || !P[0].img || !P[0].c){P=[
+// ===== 3. SHOW FOR EVERYBODY - EDIT HERE =====
+// Put your real products here. Everybody wey open your site go see these ones.
+// Use Image Link, NOT phone upload, for products wey everybody must see.
+const DEFAULT_PRODUCTS=[
 {n:"Sneakers",p:25000,c:"Clothes & Shoes",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop",stars:12,sold:25,st:"In Stock"},
 {n:"Smart Watch",p:45000,c:"Tech",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&auto=format&fit=crop",stars:8,sold:18,st:"In Stock"},
 {n:"Headphones",p:30000,c:"Tech",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&auto=format&fit=crop",stars:15,sold:30,st:"In Stock"},
@@ -74,29 +71,38 @@ if(!P.length || !P[0].img || !P[0].c){P=[
 {n:"Standing Fan",p:55000,c:"Home & Kitchen",img:"https://picsum.photos/seed/fan/400/300",stars:7,sold:14,st:"In Stock"},
 {n:"Perfume",p:35000,c:"Beauty",img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&auto=format&fit=crop",stars:20,sold:42,st:"In Stock"},
 {n:"Toyota Camry 2019",p:8500000,c:"Cars",img:"https://images.unsplash.com/photo-1550355291-bbee04a92027?w=400&auto=format&fit=crop",stars:3,sold:2,st:"In Stock"}
-];save()}
-P.forEach(x=>{if(x.stars==null)x.stars=0;if(x.sold==null)x.sold=0;if(!x.st)x.st="In Stock"});
-let F=JSON.parse(localStorage.getItem('sf')||'[]'),onlyFav=false,cart=[],cat='All';
+];
+let P=[];
+try{P=JSON.parse(localStorage.getItem('sp4')||'[]');}catch(e){P=[];}
+if(!P.length){P=JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));save();}
+P.forEach(x=>{if(x.stars==null)x.stars=0;if(x.sold==null)x.sold=0;if(!x.st)x.st="In Stock";if(!x.img)x.img='https://picsum.photos/400/300?random='+Date.now();});
+let F=[];try{F=JSON.parse(localStorage.getItem('sf')||'[]');}catch(e){F=[];}
+let onlyFav=false,cart=[],cat='All';
 let saleOn=false;let flashEnd=Date.now()+12*60*60*1000;let flashInt=null;
 function tickFlash(){if(!saleOn){document.getElementById('flashBar').style.display='none';return;}let d=flashEnd-Date.now();if(d<=0){document.getElementById('flashTimer').innerText='SALE HAS ENDED';return;}let h=Math.floor(d/3600000),m=Math.floor((d%3600000)/60000),s=Math.floor((d%60000)/1000);document.getElementById('flashTimer').innerText=String(h).padStart(2,'0')+' : '+String(m).padStart(2,'0')+' : '+String(s).padStart(2,'0');}
 function startSale(){let hrs=parseFloat(document.getElementById('saleHours').value);flashEnd=Date.now()+hrs*60*60*1000;saleOn=true;document.getElementById('flashBar').style.display='block';tickFlash();alert('Flash Sale has STARTED for '+hrs+' hours!');}
 function stopSale(){saleOn=false;document.getElementById('flashBar').style.display='none';alert('Flash Sale has STOPPED.');}
 clearInterval(flashInt);flashInt=setInterval(tickFlash,1000);tickFlash();
-function save(){localStorage.setItem('sp4',JSON.stringify(P));localStorage.setItem('sf',JSON.stringify(F))}
+// ===== 2. ERROR MESSAGE =====
+function save(){try{localStorage.setItem('sp4',JSON.stringify(P));localStorage.setItem('sf',JSON.stringify(F));return true;}catch(e){alert('❌ STORAGE FULL! Your picture too big or you get too many products.\n\nDo this:\n1. Delete 2-3 old products\n2. OR use Image Link instead of uploading picture\n\nError: '+e.message);return false;}}
 function dark(){document.body.style.background=document.body.style.background=='white'?'#111':'white';document.body.style.color=document.body.style.color=='black'?'#fff':'black'}
 function setCat(c){cat=c;onlyFav=false;document.getElementById('title').innerText='🛍️ '+c;render()}
 function showFav(){onlyFav=true;document.getElementById('title').innerText='❤️ Favorites';render()}
 function fav(i){let id=P[i].n;F.includes(id)?F=F.filter(x=>x!=id):F.push(id);save();render()}
 function checkout(){if(!cart.length)return alert('Cart empty');let t='Hello SwiftSphere, I want to order (FULL PAYMENT BEFORE DELIVERY):\n';cart.forEach(x=>t+=x.n+' - ₦'+x.p+'\n');t+='\nI understand I must pay in full before my order is shipped.';window.open('https://wa.me/2348103728199?text='+encodeURIComponent(t))}
- let taps=0,tapTimer=null;
+let taps=0,tapTimer=null;
 let catTap=document.getElementById('catTap');
 catTap.addEventListener('click',()=>{taps++;clearTimeout(tapTimer);tapTimer=setTimeout(()=>{taps=0},2000);if(taps>=3){taps=0;show('loginM')}});
 function show(id){document.getElementById(id).style.display='flex'}
 function hide(id){document.getElementById(id).style.display='none'}
 function login(){if(document.getElementById('pw').value=='panda'){hide('loginM');show('adminM');listA()}else alert('Wrong Password')}
-function addP(){let n=document.getElementById('n').value,p=+document.getElementById('p').value,c=document.getElementById('c').value,st=document.getElementById('st').value,f=document.getElementById('f').files[0],img=document.getElementById('img')?document.getElementById('img').value:'';if(!n||!p)return alert('Fill name + price');let doAdd=(im)=>{P.unshift({n,p,c,st,img:im||'https://picsum.photos/400/300?random='+Date.now(),stars:0,sold:0});save();render();listA();alert('Added to '+c+' as '+st)};if(f){let r=new FileReader();r.onload=e=>doAdd(e.target.result);r.readAsDataURL(f);}else{doAdd(img);}}
-function delP(i){P.splice(i,1);save();render();listA()}
+// ===== 1. PICTURE COMPRESSOR =====
+function compressImage(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=e=>{let img=new Image();img.onload=()=>{let c=document.createElement('canvas');let max=800;let w=img.width,h=img.height;if(w>max||h>max){let s=Math.min(max/w,max/h);w=Math.floor(w*s);h=Math.floor(h*s);}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);let small=c.toDataURL('image/jpeg',0.7);console.log('Compressed from',e.target.result.length,'to',small.length);resolve(small);};img.onerror=()=>reject(new Error('Picture broken'));img.src=e.target.result;};r.onerror=()=>reject(new Error('Cannot read picture'));r.readAsDataURL(file);});}
+async function addP(){let n=document.getElementById('n').value.trim(),p=+document.getElementById('p').value,c=document.getElementById('c').value,st=document.getElementById('st').value,f=document.getElementById('f').files[0],img=document.getElementById('img')?document.getElementById('img').value.trim():'';if(!n||!p)return alert('Fill name + price');let doAdd=(im)=>{P.unshift({n,p,c,st,img:im||'https://picsum.photos/400/300?random='+Date.now(),stars:0,sold:0});if(!save()){P.splice(0,1);return;}render();listA();document.getElementById('n').value='';document.getElementById('p').value='';document.getElementById('img').value='';document.getElementById('f').value='';alert('✅ Added to '+c+' as '+st+'\n\nIf you want EVERYBODY to see am, press COPY FOR GITHUB button now!');};try{if(f){if(f.type.startsWith('video/')){let r=new FileReader();r.onload=e=>doAdd(e.target.result);r.readAsDataURL(f);}else{alert('Compressing picture... wait small');let small=await compressImage(f);doAdd(small);}}else{doAdd(img);}}catch(e){alert('❌ Picture too big or broken. Use Image Link instead.\n'+e.message);}}
+function delP(i){if(!confirm('Delete '+P[i].n+'?'))return;P.splice(i,1);save();render();listA()}
 function listA(){document.getElementById('alist').innerHTML=P.map((x,i)=>`<p>${x.n} - ${x.c} - ₦${x.p} - ${x.st||'In Stock'} <button onclick="delP(${i})">Delete</button></p>`).join('')}
+// ===== 3. SHOW FOR EVERYBODY - COPY BUTTON =====
+function exportProducts(){let txt=P.map(x=>`{n:${JSON.stringify(x.n)},p:${x.p},c:${JSON.stringify(x.c)},img:${JSON.stringify(x.img)},stars:${x.stars||0},sold:${x.sold||0},st:${JSON.stringify(x.st||'In Stock')}}`).join(',\n');let full='const DEFAULT_PRODUCTS=[\n'+txt+'\n];';navigator.clipboard.writeText(full).then(()=>{alert('✅ Copied! Now:\n1. Open your index.html\n2. Find DEFAULT_PRODUCTS\n3. Replace am with wetin you copy\n4. Upload to GitHub - everybody go see am!');}).catch(()=>{prompt('Copy this and paste inside DEFAULT_PRODUCTS:',full);});}
 function rateStar(i){P[i].stars=(P[i].stars||0)+1;save();render();}
 function addToCart(i){cart.push(P[i]);P[i].sold=(P[i].sold||0)+1;save();render();}
 function stockBadge(st){if(st=='Pre-Order')return `<span class="stock stock-pre">📦 Pre-Order - Order First</span>`;if(st=='New Arrival')return `<span class="stock stock-new">🆕 New Arrival</span>`;return `<span class="stock stock-in">✅ In Stock</span>`;}
