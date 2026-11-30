@@ -50,6 +50,7 @@ input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%
 <button class="ghost" onclick="hide('adminM')">Close</button><div id="alist"></div></div></div>
 <script>
   const DEFAULT_PRODUCTS=[
+{n:"strong single soap rack",p:4000,img:"https://i.ibb.co/fVLQfPnX/IMG-20261128-WA0114.jpg",stars:50,st:"New Arrival"},
 {n:"K9 wireless double microphone for all phones type",p:11000,img:"https://i.ibb.co/JW36k6K5/IMG-20261128-WA0113.jpg",stars:43,st:"New Arrival"},
 {n:"original Avinas iron",p:14000,img:"https://i.ibb.co/v0LdBKD/IMG-20261128-WA0112.jpg",stars:30,sold:0,st:"New Arrival"},
 {n:"coffee mug with saucer and spoon",p:9000,img:"https://i.ibb.co/4RJTmztv/IMG-20261128-WA0110.jpg",stars:20,sold:0,st:"New Arrival"},
@@ -65,7 +66,7 @@ input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%
 {n:"Toyota Camry 2019",p:8500000,img:"https://images.unsplash.com/photo-1550355291-bbee04a92027?w=400&auto=format&fit=crop",stars:3,sold:2,st:"In Stock"}
 ];
 let P=[];
-try{P=JSON.parse(localStorage.getItem('sp8')||'[]');}catch(e){P=[];}
+try{P=JSON.parse(localStorage.getItem('sp9')||'[]');}catch(e){P=[];}
 if(!P.length){P=JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));save();}
 P.forEach(x=>{if(x.stars==null)x.stars=0;if(x.sold==null)x.sold=0;if(!x.st)x.st="In Stock";if(!x.img)x.img='https://picsum.photos/400/300?random='+Date.now();});
 let F=[];try{F=JSON.parse(localStorage.getItem('sf')||'[]');}catch(e){F=[];}
@@ -75,7 +76,7 @@ function tickFlash(){if(!saleOn){document.getElementById('flashBar').style.displ
 function startSale(){let hrs=parseFloat(document.getElementById('saleHours').value);flashEnd=Date.now()+hrs*60*60*1000;saleOn=true;document.getElementById('flashBar').style.display='block';tickFlash();alert('Flash Sale has STARTED for '+hrs+' hours!');}
 function stopSale(){saleOn=false;document.getElementById('flashBar').style.display='none';alert('Flash Sale has STOPPED.');}
 clearInterval(flashInt);flashInt=setInterval(tickFlash,1000);tickFlash();
-function save(){try{localStorage.setItem('sp8',JSON.stringify(P));localStorage.setItem('sf',JSON.stringify(F));return true;}catch(e){alert('STORAGE FULL! Your picture too big. Use Image Link instead.');return false;}}
+function save(){try{localStorage.setItem('sp9',JSON.stringify(P));localStorage.setItem('sf',JSON.stringify(F));return true;}catch(e){alert('STORAGE FULL! Your picture too big. Use Image Link instead.');return false;}}
 function dark(){document.body.style.background=document.body.style.background=='white'?'#111':'white';document.body.style.color=document.body.style.color=='black'?'#fff':'black'}
 function showFav(){onlyFav=true;document.getElementById('title').innerText='❤️ Favorites';render()}
 function fav(i){let id=P[i].n;F.includes(id)?F=F.filter(x=>x!=id):F.push(id);save();render()}
