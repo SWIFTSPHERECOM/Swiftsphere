@@ -57,11 +57,13 @@ input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%
 <p style="font-size:11px;color:#aaa">After you add product, press COPY FOR GITHUB, then paste am inside your index.html where you see DEFAULT_PRODUCTS, then upload to GitHub. Use Image Link only.</p>
 <button class="ghost" onclick="hide('adminM')">Close</button><div id="alist"></div></div></div>
 <script>
-  const SP_KEY='sp11';
+  const SP_KEY='sp12';
   try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k && k.indexOf('sp')==0 && k!=SP_KEY){localStorage.removeItem(k);i--;}}}catch(e){}
   const CATS=["All","Daily Use","Home Appliances","Kitchen Essentials","Gadgets","Beauty and Care","Fashion & Clothing"];
   let activeCat="All";
   const DEFAULT_PRODUCTS=[
+{n:"Bottle umbrella",p:5500,img:"https://i.ibb.co/1Y7dqvK5/IMG-20261129-WA0015.jpg",stars:0,sold:0,st:"New Arrival",cat:"Daily Use"},
+{n:"Speed chopper big",p:7000,img:"https://i.ibb.co/67MjypHx/IMG-20261129-WA0022.jpg",stars:0,sold:0,st:"New Arrival",cat:"Kitchen Essentials"},
 {n:"unisex watch set silver",p:15000,img:"https://i.ibb.co/MDGJDmLk/IMG-20261128-WA0087.jpg",stars:38,st:"New Arrival",cat:"Fashion & Clothing"},
 {n:"strong single soap rack",p:4000,img:"https://i.ibb.co/fVLQfPnX/IMG-20261128-WA0114.jpg",stars:50,st:"New Arrival",cat:"Daily Use"},
 {n:"K9 wireless double microphone for all phones type",p:11000,img:"https://i.ibb.co/JW36k6K5/IMG-20261128-WA0113.jpg",stars:43,st:"New Arrival",cat:"Gadgets"},
