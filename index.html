@@ -50,13 +50,15 @@ input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%
 <input type="file" id="f" accept="image/*,video/*">
 <label style="font-size:12px;color:#D4AF37">Category:</label>
 <select id="cat"><option value="Daily Use">Daily Use</option><option value="Home Appliances">Home Appliances</option><option value="Kitchen Essentials">Kitchen Essentials</option><option value="Gadgets">Gadgets</option><option value="Beauty and Care">Beauty and Care</option><option value="Fashion & Clothing">Fashion & Clothing</option></select>
-<label style="font-size:12px;color:#D4AF37">Stock Status:</label>
+<label style="font-sizey:12px;color:#D4AF37">Stock Status:</label>
 <select id="st"><option value="In Stock">✅ In Stock - Available Now</option><option value="New Arrival">🆕 New Arrival - Just Arrived</option><option value="Pre-Order">📦 Pre-Order - Order First</option></select>
 <button onclick="addP()">+ Add Product</button>
 <button onclick="exportProducts()" style="background:#fff;color:#000;margin-top:6px">📋 COPY FOR GITHUB - Make Everybody See Am</button>
 <p style="font-size:11px;color:#aaa">After you add product, press COPY FOR GITHUB, then paste am inside your index.html where you see DEFAULT_PRODUCTS, then upload to GitHub. Use Image Link only.</p>
 <button class="ghost" onclick="hide('adminM')">Close</button><div id="alist"></div></div></div>
 <script>
+  const SP_KEY='sp11';
+  try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k && k.indexOf('sp')==0 && k!=SP_KEY){localStorage.removeItem(k);i--;}}}catch(e){}
   const CATS=["All","Daily Use","Home Appliances","Kitchen Essentials","Gadgets","Beauty and Care","Fashion & Clothing"];
   let activeCat="All";
   const DEFAULT_PRODUCTS=[
@@ -77,8 +79,8 @@ input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%
 {n:"Toyota Camry 2019",p:8500000,img:"https://images.unsplash.com/photo-1550355291-bbee04a92027?w=400&auto=format&fit=crop",stars:3,sold:2,st:"In Stock",cat:"Daily Use"}
 ];
 let P=[];
-try{P=JSON.parse(localStorage.getItem('sp10')||'[]');}catch(e){P=[];}
-if(!P.length){P=JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));save();}
+try{P=JSON.parse(localStorage.getItem(SP_KEY)||'[]');}catch(e){P=[];}
+if(!P.length){P=JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));save(true);}
 P.forEach(x=>{if(x.stars==null)x.stars=0;if(x.sold==null)x.sold=0;if(!x.st)x.st="In Stock";if(!x.cat)x.cat="Daily Use";if(!x.img)x.img='https://picsum.photos/400/300?random='+Date.now();});
 let F=[];try{F=JSON.parse(localStorage.getItem('sf')||'[]');}catch(e){F=[];}
 let onlyFav=false,cart=[];
@@ -87,7 +89,7 @@ function tickFlash(){if(!saleOn){document.getElementById('flashBar').style.displ
 function startSale(){let hrs=parseFloat(document.getElementById('saleHours').value);flashEnd=Date.now()+hrs*60*60*1000;saleOn=true;document.getElementById('flashBar').style.display='block';tickFlash();alert('Flash Sale has STARTED for '+hrs+' hours!');}
 function stopSale(){saleOn=false;document.getElementById('flashBar').style.display='none';alert('Flash Sale has STOPPED.');}
 clearInterval(flashInt);flashInt=setInterval(tickFlash,1000);tickFlash();
-function save(){try{localStorage.setItem('sp10',JSON.stringify(P));localStorage.setItem('sf',JSON.stringify(F));return true;}catch(e){alert('STORAGE FULL! Your picture too big. Use Image Link instead.');return false;}}
+function save(silent){try{localStorage.setItem(SP_KEY,JSON.stringify(P));localStorage.setItem('sf',JSON.stringify(F));return true;}catch(e){if(!silent)alert('STORAGE FULL! Your picture too big. Use Image Link instead.');return false;}}
 function dark(){document.body.style.background=document.body.style.background=='white'?'#111':'white';document.body.style.color=document.body.style.color=='black'?'#fff':'black'}
 function showFav(){onlyFav=true;document.getElementById('title').innerText='❤️ Favorites';render()}
 function setCat(c){activeCat=c;onlyFav=false;document.getElementById('title').innerText=c=='All'?'🛍️ All Products':'🛍️ '+c;render()}
