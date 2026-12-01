@@ -57,11 +57,23 @@ input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%
 <p style="font-size:11px;color:#aaa">After you add product, press COPY FOR GITHUB, then paste am inside your index.html where you see DEFAULT_PRODUCTS, then upload to GitHub. Use Image Link only.</p>
 <button class="ghost" onclick="hide('adminM')">Close</button><div id="alist"></div></div></div>
 <script>
-  const SP_KEY='sp15';
+  const SP_KEY='sp16';
   try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k && k.indexOf('sp')==0 && k!=SP_KEY){localStorage.removeItem(k);i--;}}}catch(e){}
   const CATS=["All","Daily Use","Home Appliances","Kitchen Essentials","Gadgets","Beauty and Care","Fashion & Clothing"];
   let activeCat="All";
   const DEFAULT_PRODUCTS=[
+{n:"Coke Heart Bag - Red & White",p:13500,img:"https://via.placeholder.com/600x600?text=Coke+Heart+Bag",stars:42,sold:10,st:"New Arrival",cat:"Bags"},
+{n:"Green Shoulder Bag - Green",p:12000,img:"https://via.placeholder.com/600x600?text=Green+Shoulder+Bag",stars:40,sold:9,st:"New Arrival",cat:"Bags"},
+{n:"V Luxury Bag - Black",p:12500,img:"https://via.placeholder.com/600x600?text=V+Luxury+Bag",stars:41,sold:11,st:"New Arrival",cat:"Bags"},
+{n:"Pedro Luxury Bag - Black",p:18500,img:"https://via.placeholder.com/600x600?text=Pedro+Luxury+Bag",stars:44,sold:8,st:"New Arrival",cat:"Bags"},
+{n:"Gucci Leather Bag - Brown",p:15500,img:"https://i.ibb.co/Pz5cs6Qm/IMG-20261201-WA0012.jpg",stars:44,sold:12,st:"New Arrival",cat:"Bags"},
+{n:"Gucci Leather Bag - Red",p:15500,img:"https://i.ibb.co/RG8Z42JY/IMG-20261201-WA0018.jpg",stars:42,sold:10,st:"New Arrival",cat:"Bags"},
+{n:"LV Stock Bag - Brown Monogram",p:16000,img:"https://i.ibb.co/vxDh2XbH/IMG-20261201-WA0021.jpg",stars:45,sold:15,st:"New Arrival",cat:"Bags"},
+{n:"Fashion Crossbody Sling Bag - Black",p:11500,img:"https://i.ibb.co/5gtLZy5s/IMG-20261201-WA0014.jpg",stars:38,sold:18,st:"New Arrival",cat:"Bags"},
+{n:"Tote Bag with Cloud Charm - White",p:9400,img:"https://i.ibb.co/c7m4r1G/IMG-20261201-WA0017.jpg",stars:36,sold:14,st:"New Arrival",cat:"Bags"},
+{n:"Tote Bag with Cloud Charm - Blue",p:9400,img:"https://i.ibb.co/c7m4r1G/IMG-20261201-WA0017.jpg",stars:36,sold:14,st:"New Arrival",cat:"Bags"},
+{n:"Original Dior Bag - Blue",p:16500,img:"https://i.ibb.co/G3GVLQ5d/IMG-20261201-WA0026.jpg",stars:40,sold:9,st:"New Arrival",cat:"Bags"},
+{n:"2-Storey Circulation Fan - White & Pink",p:25500,img:"https://i.ibb.co/TMzRFZRT/IMG-20261201-WA0032.jpg",stars:39,sold:11,st:"New Arrival",cat:"Home Appliances"}
 {n:"Quality Short Jeans - Size 38 - Blue Washed",p:15000,img:"https://i.ibb.co/5gcz6tFX/IMG-20261130-WA0033.jpg",stars:38,sold:10,st:"New Arrival",cat:"Fashion & Clothing"},
 {n:"Quality Short Joggers Jean - Size XL - Black MADE IN LONDON",p:14500,img:"https://i.ibb.co/zH77vjNN/IMG-20261130-WA0031.jpg",stars:35,sold:8,st:"New Arrival",cat:"Fashion & Clothing"},
 {n:"Quality Short Jeans - Size 36 - Faded Black Rose Embroidery",p:15000,img:"https://i.ibb.co/VYr7R3TV/IMG-20261130-WA0030.jpg",stars:40,sold:12,st:"New Arrival",cat:"Fashion & Clothing"},
