@@ -57,11 +57,22 @@ input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%
 <p style="font-size:11px;color:#aaa">After you add product, press COPY FOR GITHUB, then paste am inside your index.html where you see DEFAULT_PRODUCTS, then upload to GitHub. Use Image Link only.</p>
 <button class="ghost" onclick="hide('adminM')">Close</button><div id="alist"></div></div></div>
 <script>
-  const SP_KEY='sp12';
+  const SP_KEY='sp13';
   try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k && k.indexOf('sp')==0 && k!=SP_KEY){localStorage.removeItem(k);i--;}}}catch(e){}
   const CATS=["All","Daily Use","Home Appliances","Kitchen Essentials","Gadgets","Beauty and Care","Fashion & Clothing"];
   let activeCat="All";
   const DEFAULT_PRODUCTS=[
+    const DEFAULT_PRODUCTS=[
+{n:"Quality Short Jeans - Size 38 - Blue Washed",p:15000,img:"https://i.ibb.co/5gcz6tFX/IMG-20261130-WA0033.jpg",stars:0,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Short Joggers Jean - Size XL - Black MADE IN LONDON",p:14500,img:"https://i.ibb.co/zH77vjNN/IMG-20261130-WA0031.jpg",stars:0,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Short Jeans - Size 36 - Faded Black Rose Embroidery",p:15000,img:"https://i.ibb.co/VYr7R3TV/IMG-20261130-WA0030.jpg",stars:0,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Short Jeans - Size 32 - Light Blue Washed Red Embroidery",p:15000,img:"https://i.ibb.co/YBRBQ91s/IMG-20261130-WA0039.jpg",stars:0,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Thick and Stretchy Polo - Size 3XL - Brown HERMES",p:8800,img:"https://i.ibb.co/JjKMKcjP/IMG-20261130-WA0048.jpg",stars:0,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Thick and Stretchy Polo - Size 3XL - Cream Adidas",p:8800,img:"https://i.ibb.co/PsjbbD2B/IMG-20261130-WA0027.jpg",stars:0,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Thick and Stretchy Polo - Size 2XL - Cream FELICIT",p:8800,img:"https://i.ibb.co/1tW26yfb/IMG-20261130-WA0042.jpg",stars:0,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Thick and Stretchy Polo - Size 4XL - Mustard Yellow Crest",p:8800,img:"https://i.ibb.co/xt8SnhdZ/IMG-20261130-WA0034.jpg",stars:0,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Thick and Stretchy Polo - Size 3XL - Teal Blue BALENCIAGA",p:8800,img:"https://i.ibb.co/8n9C7fZN/IMG-20261130-WA0032.jpg",stars:0,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Cotton Polo - Size 3XL - Pure White Courage",p:9500,img:"https://i.ibb.co/hSVKXKw/IMG-20261130-WA0029.jpg",stars:0,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
 {n:"Bottle umbrella",p:5500,img:"https://i.ibb.co/1Y7dqvK5/IMG-20261129-WA0015.jpg",stars:0,sold:0,st:"New Arrival",cat:"Daily Use"},
 {n:"Speed chopper big",p:7000,img:"https://i.ibb.co/67MjypHx/IMG-20261129-WA0022.jpg",stars:0,sold:0,st:"New Arrival",cat:"Kitchen Essentials"},
 {n:"unisex watch set silver",p:15000,img:"https://i.ibb.co/MDGJDmLk/IMG-20261128-WA0087.jpg",stars:38,st:"New Arrival",cat:"Fashion & Clothing"},
