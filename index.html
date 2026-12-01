@@ -57,16 +57,16 @@ input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%
 <p style="font-size:11px;color:#aaa">After you add product, press COPY FOR GITHUB, then paste am inside your index.html where you see DEFAULT_PRODUCTS, then upload to GitHub. Use Image Link only.</p>
 <button class="ghost" onclick="hide('adminM')">Close</button><div id="alist"></div></div></div>
 <script>
-  const SP_KEY='sp16';
+  const SP_KEY='sp17';
   try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k && k.indexOf('sp')==0 && k!=SP_KEY){localStorage.removeItem(k);i--;}}}catch(e){}
   const CATS=["All","Bags","Daily Use","Home Appliances","Kitchen Essentials","Gadgets","Beauty and Care","Fashion & Clothing"];
   let activeCat="All";
   const DEFAULT_PRODUCTS=[
+{n:"V Luxury Bag - Brown Monogram",p:12500,img:"https://i.ibb.co/HfRZKmsP/IMG-20261201-WA0013.jpg",stars:41,sold:11,st:"New Arrival",cat:"Bags"},
+{n:"V Luxury Bag - Black",p:12500,img:"https://i.ibb.co/XktVk0tx/IMG-20261201-WA0010.jpg",stars:41,sold:11,st:"New Arrival",cat:"Bags"},
+{n:"Pedro Luxury Bag - Black",p:18500,img:"https://i.ibb.co/LXGH9gr0/IMG-20261201-WA0011.jpg",stars:44,sold:8,st:"New Arrival",cat:"Bags"},
 {n:"Coke Heart Bag - Red & White",p:13500,img:"https://via.placeholder.com/600x600?text=Coke+Heart+Bag",stars:42,sold:10,st:"New Arrival",cat:"Bags"},
 {n:"Green Shoulder Bag - Green",p:12000,img:"https://via.placeholder.com/600x600?text=Green+Shoulder+Bag",stars:40,sold:9,st:"New Arrival",cat:"Bags"},
-{n:"V Luxury Bag - Black",p:12500,img:"https://via.placeholder.com/600x600?text=V+Luxury+Bag",stars:41,sold:11,st:"New Arrival",cat:"Bags"},
-{n:"Pedro Luxury Bag - Black",p:18500,img:"https://via.placeholder.com/600x600?text=Pedro+Luxury+Bag",stars:44,sold:8,st:"New Arrival",cat:"Bags"},
-{n:"Gucci Leather Bag - Brown",p:15500,img:"https://i.ibb.co/Pz5cs6Qm/IMG-20261201-WA0012.jpg",stars:44,sold:12,st:"New Arrival",cat:"Bags"},
 {n:"Gucci Leather Bag - Red",p:15500,img:"https://i.ibb.co/RG8Z42JY/IMG-20261201-WA0018.jpg",stars:42,sold:10,st:"New Arrival",cat:"Bags"},
 {n:"LV Stock Bag - Brown Monogram",p:16000,img:"https://i.ibb.co/vxDh2XbH/IMG-20261201-WA0021.jpg",stars:45,sold:15,st:"New Arrival",cat:"Bags"},
 {n:"Fashion Crossbody Sling Bag - Black",p:11500,img:"https://i.ibb.co/5gtLZy5s/IMG-20261201-WA0014.jpg",stars:38,sold:18,st:"New Arrival",cat:"Bags"},
