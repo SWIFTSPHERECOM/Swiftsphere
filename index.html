@@ -58,11 +58,12 @@ input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%
 <p style="font-size:11px;color:#aaa">After you add product, press COPY FOR GITHUB, then paste am inside your index.html where you see DEFAULT_PRODUCTS, then upload to GitHub. Use Image Link only.</p>
 <button class="ghost" onclick="hide('adminM')">Close</button><div id="alist"></div></div></div>
 <script>
-  const SP_KEY='sp18';
+  const SP_KEY='sp19';
   try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k && k.indexOf('sp')==0 && k!=SP_KEY){localStorage.removeItem(k);i--;}}}catch(e){}
   const CATS=["All","Bags","Daily Use","Home Appliances","Kitchen Essentials","Gadgets","Beauty and Care","Fashion & Clothing"];
   let activeCat="All";
   const DEFAULT_PRODUCTS=[
+{n:"Believe polo white 2XL",p:13500,img:"https://i.ibb.co/zHSsrFzD/IMG-20261215-WA0050.jpg",stars:50,sold:45,st:"New Arrival",cat:"Fashion & Clothing"},
 {n:"Gucci Leather Bag - Brown",p:15500,img:"https://i.ibb.co/Pz5cs6Qm/IMG-20261201-WA0012.jpg",stars:44,sold:12,st:"New Arrival",cat:"Bags"},
 {n:"Gucci Leather Bag - Red",p:15500,img:"https://i.ibb.co/RG8Z42JY/IMG-20261201-WA0018.jpg",stars:42,sold:10,st:"New Arrival",cat:"Bags"},
 {n:"LV Stock Bag - Brown Monogram",p:16000,img:"https://i.ibb.co/vxDh2XbH/IMG-20261201-WA0021.jpg",stars:45,sold:15,st:"New Arrival",cat:"Bags"},
