@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>VELOURA - Shop Like Royalty</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#111;color:#fff;padding-bottom:90px}
 header{background:#000;color:#D4AF37;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:2px solid #D4AF37}
-header b{font-size21px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+header b{font-size:21px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
 header small{display:block;font-size:10px;color:#fff;font-weight:normal}
 .logoimg{width:50px;height:50px;border-radius:50%;border:2px solid #D4AF37;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .logoimg img{width:100%;height:100%;object-fit:cover;background:#000}
@@ -47,7 +47,7 @@ input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%
 <div class="modal" id="loginM"><div class="box"><h3 style="color:#D4AF37">Admin Login</h3><input id="pw" type="password" placeholder="Enter Password"><button onclick="login()">Login</button> <button class="ghost" onclick="hide('loginM')">Close</button></div></div>
 <div class="modal" id="adminM"><div class="box"><h3 style="color:#D4AF37">Admin Dashboard</h3>
 <div style="border:1px solid #ff0000;border-radius:10px;padding:10px;margin-bottom:10px"><b style="color:#ff4444">🔥 BLACK FRIDAY CONTROL - ADMIN ONLY</b><br><label style="font-size:12px;color:#D4AF37">How long will the sale last?</label><select id="saleHours"><option value="0.5">30 Minutes</option><option value="1">1 Hour</option><option value="3">3 Hours</option><option value="12" selected>12 Hours</option><option value="24">24 Hours - Full Day</option></select><button onclick="startSale()" style="background:#ff0000;color:#fff">▶️ START Flash Sale</button> <button class="ghost" onclick="stopSale()">⏹️ STOP Flash Sale</button></div>
-<input id="n" placeholder="Product Name"><input id="p" type="number" placeholder="Price ₦"><input id="img" placeholder="Image Link (or leave empty)">
+<input id="n" placeholder="Product Name"><input id="p" type="number" placeholder="Price ₦"><input id="starsInput" type="number" placeholder="Stars e.g. 45 - How many stars you want?"><input id="img" placeholder="Image Link (or leave empty)">
 <input type="file" id="f" accept="image/*,video/*">
 <label style="font-size:12px;color:#D4AF37">Category:</label>
 <select id="cat"><option value="Bags">Bags</option><option value="Daily Use">Daily Use</option><option value="Home Appliances">Home Appliances</option><option value="Kitchen Essentials">Kitchen Essentials</option><option value="Gadgets">Gadgets</option><option value="Beauty and Care">Beauty and Care</option><option value="Fashion & Clothing">Fashion & Clothing</option></select>
@@ -63,54 +63,64 @@ input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%
   const CATS=["All","Bags","Daily Use","Home Appliances","Kitchen Essentials","Gadgets","Beauty and Care","Fashion & Clothing"];
   let activeCat="All";
   const DEFAULT_PRODUCTS=[
-{n:"Believe polo white 2XL",p:13500,img:"https://i.ibb.co/zHSsrFzD/IMG-20261215-WA0050.jpg",stars:50,sold:45,st:"New Arrival",cat:"Fashion & Clothing"},
-{n:"Gucci Leather Bag - Brown",p:15500,img:"https://i.ibb.co/Pz5cs6Qm/IMG-20261201-WA0012.jpg",stars:44,sold:12,st:"New Arrival",cat:"Bags"},
-{n:"Gucci Leather Bag - Red",p:15500,img:"https://i.ibb.co/RG8Z42JY/IMG-20261201-WA0018.jpg",stars:42,sold:10,st:"New Arrival",cat:"Bags"},
-{n:"LV Stock Bag - Brown Monogram",p:16000,img:"https://i.ibb.co/vxDh2XbH/IMG-20261201-WA0021.jpg",stars:45,sold:15,st:"New Arrival",cat:"Bags"},
-{n:"Original Dior Bag - Blue",p:16500,img:"https://i.ibb.co/G3GVLQ5d/IMG-20261201-WA0026.jpg",stars:40,sold:9,st:"New Arrival",cat:"Bags"},
-{n:"Fashion Crossbody Sling Bag - Black",p:11500,img:"https://i.ibb.co/5gtLZy5s/IMG-20261201-WA0014.jpg",stars:38,sold:18,st:"New Arrival",cat:"Bags"},
-{n:"Tote Bag with Cloud Charm - White",p:9400,img:"https://i.ibb.co/c7m4r1G/IMG-20261201-WA0017.jpg",stars:36,sold:14,st:"New Arrival",cat:"Bags"},
-{n:"Tote Bag with Cloud Charm - Blue",p:9400,img:"https://i.ibb.co/c7m4r1G/IMG-20261201-WA0017.jpg",stars:36,sold:14,st:"New Arrival",cat:"Bags"},
-{n:"V Luxury Bag - Black",p:12500,img:"https://i.ibb.co/XktVk0tx/IMG-20261201-WA0010.jpg",stars:41,sold:11,st:"New Arrival",cat:"Bags"},
-{n:"Pedro Luxury Bag - Black",p:18500,img:"https://i.ibb.co/LXGH9gr0/IMG-20261201-WA0011.jpg",stars:44,sold:8,st:"New Arrival",cat:"Bags"},
-{n:"2-Storey Circulation Fan - White & Pink",p:25500,img:"https://i.ibb.co/TMzRFZRT/IMG-20261201-WA0032.jpg",stars:39,sold:11,st:"New Arrival",cat:"Home Appliances"},
-{n:"Quality Short Jeans - Size 38 - Blue Washed",p:15000,img:"https://i.ibb.co/5gcz6tFX/IMG-20261130-WA0033.jpg",stars:38,sold:10,st:"New Arrival",cat:"Fashion & Clothing"},
-{n:"Quality Short Joggers Jean - Size XL - Black MADE IN LONDON",p:14500,img:"https://i.ibb.co/zH77vjNN/IMG-20261130-WA0031.jpg",stars:35,sold:8,st:"New Arrival",cat:"Fashion & Clothing"},
-{n:"Quality Short Jeans - Size 36 - Faded Black Rose Embroidery",p:15000,img:"https://i.ibb.co/VYr7R3TV/IMG-20261130-WA0030.jpg",stars:40,sold:12,st:"New Arrival",cat:"Fashion & Clothing"},
-{n:"Quality Short Jeans - Size 32 - Light Blue Washed Red Embroidery",p:15000,img:"https://i.ibb.co/YBRBQ91s/IMG-20261130-WA0039.jpg",stars:36,sold:9,st:"New Arrival",cat:"Fashion & Clothing"},
-{n:"Quality Thick and Stretchy Polo - Size 3XL - Brown HERMES",p:8800,img:"https://i.ibb.co/JjKMKcjP/IMG-20261130-WA0048.jpg",stars:42,sold:14,st:"New Arrival",cat:"Fashion & Clothing"},
-{n:"Quality Thick and Stretchy Polo - Size 3XL - Cream Adidas",p:8800,img:"https://i.ibb.co/PsjbbD2B/IMG-20261130-WA0027.jpg",stars:44,sold:16,st:"New Arrival",cat:"Fashion & Clothing"},
-{n:"Quality Thick and Stretchy Polo - Size 2XL - Cream FELICIT",p:8800,img:"https://i.ibb.co/1tW26yfb/IMG-20261130-WA0042.jpg",stars:33,sold:7,st:"New Arrival",cat:"Fashion & Clothing"},
-{n:"Quality Thick and Stretchy Polo - Size 4XL - Mustard Yellow Crest",p:8800,img:"https://i.ibb.co/xt8SnhdZ/IMG-20261130-WA0034.jpg",stars:37,sold:11,st:"New Arrival",cat:"Fashion & Clothing"},
-{n:"Quality Thick and Stretchy Polo - Size 3XL - Teal Blue BALENCIAGA",p:8800,img:"https://i.ibb.co/8n9C7fZN/IMG-20261130-WA0032.jpg",stars:41,sold:13,st:"New Arrival",cat:"Fashion & Clothing"},
-{n:"Quality Cotton Polo - Size 3XL - Pure White Courage",p:9500,img:"https://i.ibb.co/hSVKXKw/IMG-20261130-WA0029.jpg",stars:39,sold:10,st:"New Arrival",cat:"Fashion & Clothing"},
-{n:"Quality Nike Polo",p:9000,img:"https://i.ibb.co/5W2bgFTY/IMG-20261130-WA0008.jpg",stars:42,sold:12,st:"New Arrival",cat:"Fashion & Clothing"},
-{n:"White/Black Tracksuit",p:9500,img:"https://i.ibb.co/X6vx5qW/IMG-20261130-WA0052.jpg",stars:38,sold:15,st:"New Arrival",cat:"Fashion & Clothing"},
-{n:"Knife Sharpener",p:3500,img:"https://i.ibb.co/B5wZsqwZ/IMG-20261128-WA0038.jpg",stars:28,sold:25,st:"New Arrival",cat:"Kitchen Essentials"},
-{n:"Phone Holder",p:2800,img:"https://i.ibb.co/7NxbQ4rK/IMG-20261128-WA0088.jpg",stars:30,sold:18,st:"New Arrival",cat:"Gadgets"},
-{n:"F11 Wireless Mic",p:15500,img:"https://i.ibb.co/7dV96K7T/IMG-20261128-WA0073.jpg",stars:40,sold:22,st:"New Arrival",cat:"Gadgets"},
-{n:"Bottle umbrella",p:5500,img:"https://i.ibb.co/1Y7dqvK5/IMG-20261129-WA0015.jpg",stars:32,sold:9,st:"New Arrival",cat:"Daily Use"},
-{n:"Speed chopper big",p:7000,img:"https://i.ibb.co/67MjypHx/IMG-20261129-WA0022.jpg",stars:34,sold:11,st:"New Arrival",cat:"Kitchen Essentials"},
-{n:"unisex watch set silver",p:15000,img:"https://i.ibb.co/MDGJDmLk/IMG-20261128-WA0087.jpg",stars:38,sold:14,st:"New Arrival",cat:"Fashion & Clothing"},
-{n:"strong single soap rack",p:4000,img:"https://i.ibb.co/fVLQfPnX/IMG-20261128-WA0114.jpg",stars:50,sold:18,st:"New Arrival",cat:"Daily Use"},
-{n:"K9 wireless double microphone for all phones type",p:11000,img:"https://i.ibb.co/JW36k6K5/IMG-20261128-WA0113.jpg",stars:43,sold:16,st:"New Arrival",cat:"Gadgets"},
-{n:"original Avinas iron",p:14000,img:"https://i.ibb.co/v0LdBKD/IMG-20261128-WA0112.jpg",stars:30,sold:10,st:"New Arrival",cat:"Home Appliances"},
-{n:"coffee mug with saucer and spoon",p:9000,img:"https://i.ibb.co/4RJTmztv/IMG-20261128-WA0110.jpg",stars:20,sold:8,st:"New Arrival",cat:"Kitchen Essentials"},
-{n:"Double infra red induction cooker",p:85000,img:"https://i.ibb.co/DfpySWtZ/IMG-20261128-WA0109.jpg",stars:13,sold:20,st:"New Arrival",cat:"Kitchen Essentials"},
-{n:"Chopping board",p:5500,img:"https://i.ibb.co/21zf8cxX/IMG-20261128-WA0045.jpg",stars:35,sold:42,st:"New Arrival",cat:"Kitchen Essentials"},
-{n:"Rechargeable fan",p:10000,img:"https://i.ibb.co/Swy1zyvh/IMG-20261129-WA0009.jpg",stars:40,sold:55,st:"New Arrival",cat:"Home Appliances"},
-{n:"Sneakers",p:25000,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop",stars:12,sold:25,st:"In Stock",cat:"Fashion & Clothing"},
-{n:"Smart Watch",p:45000,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&auto=format&fit=crop",stars:8,sold:18,st:"In Stock",cat:"Gadgets"},
-{n:"Headphones",p:30000,img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&auto=format&fit=crop",stars:15,sold:30,st:"In Stock",cat:"Gadgets"},
-{n:"Backpack",p:18000,img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&auto=format&fit=crop",stars:5,sold:10,st:"In Stock",cat:"Fashion & Clothing"},
-{n:"Standing Fan",p:55000,img:"https://picsum.photos/seed/fan/400/300",stars:7,sold:14,st:"In Stock",cat:"Home Appliances"},
-{n:"Perfume",p:35000,img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&auto=format&fit=crop",stars:20,sold:42,st:"In Stock",cat:"Beauty and Care"},
-{n:"Toyota Camry 2019",p:8500000,img:"https://images.unsplash.com/photo-1550355291-bbee04a92027?w=400&auto=format&fit=crop",stars:3,sold:2,st:"In Stock",cat:"Daily Use"}
+{n:"Believe polo white 2XL",p:13500,img:"https://i.ibb.co/zHSsrFzD/IMG-20261215-WA0050.jpg",stars:50,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Travis Scott Polo Pink 5XL",p:9000,img:"https://i.ibb.co/vvM0q3CJ/IMG-20261215-WA0042.jpg",stars:50,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Selfie Stick Tripod R7-L 1.7",p:6500,img:"https://i.ibb.co/PUT-YOUR-LINK-HERE",stars:40,sold:0,st:"New Arrival",cat:"Gadgets"},
+{n:"Original 5L Kenwood Blender + Grinder",p:45000,img:"https://i.ibb.co/PUT-YOUR-LINK-HERE",stars:45,sold:0,st:"New Arrival",cat:"Kitchen Essentials"},
+{n:"Kitchenware Set 19pcs",p:23000,img:"https://i.ibb.co/PUT-YOUR-LINK-HERE",stars:42,sold:0,st:"New Arrival",cat:"Kitchen Essentials"},
+{n:"12L Folding Washing Machine",p:28000,img:"https://i.ibb.co/PUT-YOUR-LINK-HERE",stars:38,sold:0,st:"New Arrival",cat:"Home Appliances"},
+{n:"Zyre Dry Iron",p:12500,img:"https://i.ibb.co/PUT-YOUR-LINK-HERE",stars:40,sold:0,st:"New Arrival",cat:"Home Appliances"},
+{n:"Kitchen Spoon Set 5pcs",p:6500,img:"https://i.ibb.co/PUT-YOUR-LINK-HERE",stars:35,sold:0,st:"New Arrival",cat:"Kitchen Essentials"},
+{n:"16pcs Veggie Cutter",p:10000,img:"https://i.ibb.co/PUT-YOUR-LINK-HERE",stars:39,sold:0,st:"New Arrival",cat:"Kitchen Essentials"},
+{n:"Marble Wallpaper Big Size",p:5500,img:"https://i.ibb.co/PUT-YOUR-LINK-HERE",stars:33,sold:0,st:"New Arrival",cat:"Daily Use"},
+{n:"Gucci Leather Bag - Brown",p:15500,img:"https://i.ibb.co/Pz5cs6Qm/IMG-20261201-WA0012.jpg",stars:44,sold:0,st:"New Arrival",cat:"Bags"},
+{n:"Gucci Leather Bag - Red",p:15500,img:"https://i.ibb.co/RG8Z42JY/IMG-20261201-WA0018.jpg",stars:42,sold:0,st:"New Arrival",cat:"Bags"},
+{n:"LV Stock Bag - Brown Monogram",p:16000,img:"https://i.ibb.co/vxDh2XbH/IMG-20261201-WA0021.jpg",stars:45,sold:0,st:"New Arrival",cat:"Bags"},
+{n:"Original Dior Bag - Blue",p:16500,img:"https://i.ibb.co/G3GVLQ5d/IMG-20261201-WA0026.jpg",stars:40,sold:0,st:"New Arrival",cat:"Bags"},
+{n:"Fashion Crossbody Sling Bag - Black",p:11500,img:"https://i.ibb.co/5gtLZy5s/IMG-20261201-WA0014.jpg",stars:38,sold:0,st:"New Arrival",cat:"Bags"},
+{n:"Tote Bag with Cloud Charm - White",p:9400,img:"https://i.ibb.co/c7m4r1G/IMG-20261201-WA0017.jpg",stars:36,sold:0,st:"New Arrival",cat:"Bags"},
+{n:"Tote Bag with Cloud Charm - Blue",p:9400,img:"https://i.ibb.co/c7m4r1G/IMG-20261201-WA0017.jpg",stars:36,sold:0,st:"New Arrival",cat:"Bags"},
+{n:"V Luxury Bag - Black",p:12500,img:"https://i.ibb.co/XktVk0tx/IMG-20261201-WA0010.jpg",stars:41,sold:0,st:"New Arrival",cat:"Bags"},
+{n:"Pedro Luxury Bag - Black",p:18500,img:"https://i.ibb.co/LXGH9gr0/IMG-20261130-WA0011.jpg",stars:44,sold:0,st:"New Arrival",cat:"Bags"},
+{n:"2-Storey Circulation Fan - White & Pink",p:25500,img:"https://i.ibb.co/TMzRFZRT/IMG-20261201-WA0032.jpg",stars:39,sold:0,st:"New Arrival",cat:"Home Appliances"},
+{n:"Quality Short Jeans - Size 38 - Blue Washed",p:15000,img:"https://i.ibb.co/5gcz6tFX/IMG-20261130-WA0033.jpg",stars:38,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Short Joggers Jean - Size XL - Black MADE IN LONDON",p:14500,img:"https://i.ibb.co/zH77vjNN/IMG-20261130-WA0031.jpg",stars:35,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Short Jeans - Size 36 - Faded Black Rose Embroidery",p:15000,img:"https://i.ibb.co/VYr7R3TV/IMG-20261130-WA0030.jpg",stars:40,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Short Jeans - Size 32 - Light Blue Washed Red Embroidery",p:15000,img:"https://i.ibb.co/YBRBQ91s/IMG-20261130-WA0039.jpg",stars:36,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Thick and Stretchy Polo - Size 3XL - Brown HERMES",p:8800,img:"https://i.ibb.co/JjKMKcjP/IMG-20261130-WA0048.jpg",stars:42,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Thick and Stretchy Polo - Size 3XL - Cream Adidas",p:8800,img:"https://i.ibb.co/PsjbbD2B/IMG-20261130-WA0027.jpg",stars:44,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Thick and Stretchy Polo - Size 2XL - Cream FELICIT",p:8800,img:"https://i.ibb.co/1tW26yfb/IMG-20261130-WA0042.jpg",stars:33,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Thick and Stretchy Polo - Size 4XL - Mustard Yellow Crest",p:8800,img:"https://i.ibb.co/xt8SnhdZ/IMG-20261130-WA0034.jpg",stars:37,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Thick and Stretchy Polo - Size 3XL - Teal Blue BALENCIAGA",p:8800,img:"https://i.ibb.co/8n9C7fZN/IMG-20261130-WA0032.jpg",stars:41,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Cotton Polo - Size 3XL - Pure White Courage",p:9500,img:"https://i.ibb.co/hSVKXKw/IMG-20261130-WA0029.jpg",stars:39,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Quality Nike Polo",p:9000,img:"https://i.ibb.co/5W2bgFTY/IMG-20261130-WA0008.jpg",stars:42,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"White/Black Tracksuit",p:9500,img:"https://i.ibb.co/X6vx5qW/IMG-20261130-WA0052.jpg",stars:38,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"Knife Sharpener",p:3500,img:"https://i.ibb.co/B5wZsqwZ/IMG-20261128-WA0038.jpg",stars:28,sold:0,st:"New Arrival",cat:"Kitchen Essentials"},
+{n:"Phone Holder",p:2800,img:"https://i.ibb.co/7NxbQ4rK/IMG-20261128-WA0088.jpg",stars:30,sold:0,st:"New Arrival",cat:"Gadgets"},
+{n:"F11 Wireless Mic",p:15500,img:"https://i.ibb.co/7dV96K7T/IMG-20261128-WA0073.jpg",stars:40,sold:0,st:"New Arrival",cat:"Gadgets"},
+{n:"Bottle umbrella",p:5500,img:"https://i.ibb.co/1Y7dqvK5/IMG-20261129-WA0015.jpg",stars:32,sold:0,st:"New Arrival",cat:"Daily Use"},
+{n:"Speed chopper big",p:7000,img:"https://i.ibb.co/67MjypHx/IMG-20261129-WA0022.jpg",stars:34,sold:0,st:"New Arrival",cat:"Kitchen Essentials"},
+{n:"unisex watch set silver",p:15000,img:"https://i.ibb.co/MDGJDmLk/IMG-20261128-WA0087.jpg",stars:38,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
+{n:"strong single soap rack",p:4000,img:"https://i.ibb.co/fVLQfPnX/IMG-20261128-WA0114.jpg",stars:50,sold:0,st:"New Arrival",cat:"Daily Use"},
+{n:"K9 wireless double microphone for all phones type",p:11000,img:"https://i.ibb.co/JW36k6K5/IMG-20261128-WA0113.jpg",stars:43,sold:0,st:"New Arrival",cat:"Gadgets"},
+{n:"original Avinas iron",p:14000,img:"https://i.ibb.co/v0LdBKD/IMG-20261128-WA0112.jpg",stars:30,sold:0,st:"New Arrival",cat:"Home Appliances"},
+{n:"coffee mug with saucer and spoon",p:9000,img:"https://i.ibb.co/4RJTmztv/IMG-20261128-WA0110.jpg",stars:20,sold:0,st:"New Arrival",cat:"Kitchen Essentials"},
+{n:"Double infra red induction cooker",p:85000,img:"https://i.ibb.co/DfpySWtZ/IMG-20261128-WA0109.jpg",stars:13,sold:0,st:"New Arrival",cat:"Kitchen Essentials"},
+{n:"Chopping board",p:5500,img:"https://i.ibb.co/21zf8cxX/IMG-20261128-WA0045.jpg",stars:35,sold:0,st:"New Arrival",cat:"Kitchen Essentials"},
+{n:"Rechargeable fan",p:10000,img:"https://i.ibb.co/Swy1zyvh/IMG-20261129-WA0009.jpg",stars:40,sold:0,st:"New Arrival",cat:"Home Appliances"},
+{n:"Sneakers",p:25000,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop",stars:12,sold:0,st:"In Stock",cat:"Fashion & Clothing"},
+{n:"Smart Watch",p:45000,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&auto=format&fit=crop",stars:8,sold:0,st:"In Stock",cat:"Gadgets"},
+{n:"Headphones",p:30000,img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&auto=format&fit=crop",stars:15,sold:0,st:"In Stock",cat:"Gadgets"},
+{n:"Backpack",p:18000,img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&auto=format&fit=crop",stars:5,sold:0,st:"In Stock",cat:"Fashion & Clothing"},
+{n:"Standing Fan",p:55000,img:"https://picsum.photos/seed/fan/400/300",stars:7,sold:0,st:"In Stock",cat:"Home Appliances"},
+{n:"Perfume",p:35000,img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&auto=format&fit=crop",stars:20,sold:0,st:"In Stock",cat:"Beauty and Care"},
+{n:"Toyota Camry 2019",p:8500000,img:"https://images.unsplash.com/photo-1550355291-bbee04a92027?w=400&auto=format&fit=crop",stars:3,sold:0,st:"In Stock",cat:"Daily Use"}
 ];
 let P=[];
 try{P=JSON.parse(localStorage.getItem(SP_KEY)||'[]');}catch(e){P=[];}
 if(!P.length){P=JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));save(true);}
-P.forEach(x=>{if(x.stars==null)x.stars=0;if(x.sold==null)x.sold=0;if(!x.st)x.st="In Stock";if(!x.cat)x.cat="Daily Use";if(!x.img)x.img='https://picsum.photos/400/300?random='+Date.now();});
+P=P.filter(x=>x.n!="Blue/White Gown" && x.n!="Y3000 Ultra3 Smart Watch Set");
+P.forEach(x=>{if(x.stars==null)x.stars=0;if(!x.st)x.st="In Stock";if(!x.cat)x.cat="Daily Use";if(!x.img)x.img='https://picsum.photos/400/300?random='+Date.now();});
 let F=[];try{F=JSON.parse(localStorage.getItem('sf')||'[]');}catch(e){F=[];}
 let onlyFav=false,cart=[];
 let saleOn=false;let flashEnd=Date.now()+12*60*60*1000;let flashInt=null;
@@ -130,14 +140,14 @@ let worldEl=document.getElementById('worldwide');
 worldEl.addEventListener('click',()=>{taps++;if(taps>=5){taps=0;show('loginM')}});
 function show(id){document.getElementById(id).style.display='flex'}
 function hide(id){document.getElementById(id).style.display='none'}
-function login(){if(document.getElementById('pw').value=='panda'){hide('loginM');show('adminM');listA()}else alert('Wrong Password')}
+function login(){let hidden=[83,75,89,66,76,85,69].map(c=>String.fromCharCode(c)).join('');let entered=document.getElementById('pw').value;if(entered==hidden){hide('loginM');show('adminM');listA();}else alert('Wrong Password')}
 function compressImage(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=e=>{let img=new Image();img.onload=()=>{let c=document.createElement('canvas');let max=800;let w=img.width,h=img.height;if(w>max||h>max){let s=Math.min(max/w,max/h);w=Math.floor(w*s);h=Math.floor(h*s);}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);let small=c.toDataURL('image/jpeg',0.7);resolve(small);};img.onerror=()=>reject(new Error('Picture broken'));img.src=e.target.result;};r.onerror=()=>reject(new Error('Cannot read picture'));r.readAsDataURL(file);});}
-async function addP(){let n=document.getElementById('n').value.trim(),p=+document.getElementById('p').value,st=document.getElementById('st').value,cat=document.getElementById('cat').value,f=document.getElementById('f').files[0],img=document.getElementById('img')?document.getElementById('img').value.trim():'';if(!n||!p)return alert('Fill name + price');let doAdd=(im)=>{P.unshift({n,p,st,cat,img:im||'https://picsum.photos/400/300?random='+Date.now(),stars:0,sold:0});if(!save()){P.splice(0,1);return;}render();listA();document.getElementById('n').value='';document.getElementById('p').value='';document.getElementById('img').value='';document.getElementById('f').value='';alert('Added as '+st+' in '+cat+'\n\nIf you want EVERYBODY to see am, press COPY FOR GITHUB button now!');};try{if(f){if(f.type.startsWith('video/')){let r=new FileReader();r.onload=e=>doAdd(e.target.result);r.readAsDataURL(f);}else{alert('Compressing picture... wait small');let small=await compressImage(f);doAdd(small);}}else{doAdd(img);}}catch(e){alert('Picture too big or broken. Use Image Link instead.\n'+e.message);}}
+async function addP(){let n=document.getElementById('n').value.trim(),p=+document.getElementById('p').value,stars=+document.getElementById('starsInput').value||0,st=document.getElementById('st').value,cat=document.getElementById('cat').value,f=document.getElementById('f').files[0],img=document.getElementById('img')?document.getElementById('img').value.trim():'';if(!n||!p)return alert('Fill name + price');let doAdd=(im)=>{P.unshift({n,p,st,cat,img:im||'https://picsum.photos/400/300?random='+Date.now(),stars:stars,sold:0});if(!save()){P.splice(0,1);return;}render();listA();document.getElementById('n').value='';document.getElementById('p').value='';document.getElementById('starsInput').value='';document.getElementById('img').value='';document.getElementById('f').value='';alert('Added as '+st+' in '+cat+' with '+stars+' stars!\n\nIf you want EVERYBODY to see am, press COPY FOR GITHUB button now!');};try{if(f){if(f.type.startsWith('video/')){let r=new FileReader();r.onload=e=>doAdd(e.target.result);r.readAsDataURL(f);}else{alert('Compressing picture... wait small');let small=await compressImage(f);doAdd(small);}}else{doAdd(img);}}catch(e){alert('Picture too big or broken. Use Image Link instead.\n'+e.message);}}
 function delP(i){if(!confirm('Delete '+P[i].n+'?'))return;P.splice(i,1);save();render();listA()}
-function listA(){document.getElementById('alist').innerHTML=P.map((x,i)=>`<p>${x.n} - ₦${x.p} - ${x.cat||'Daily Use'} - ${x.st||'In Stock'} <button onclick="delP(${i})">Delete</button></p>`).join('')}
-function exportProducts(){let txt=P.map(x=>`{n:${JSON.stringify(x.n)},p:${x.p},img:${JSON.stringify(x.img)},stars:${x.stars||0},sold:${x.sold||0},st:${JSON.stringify(x.st||'In Stock')},cat:${JSON.stringify(x.cat||'Daily Use')}}`).join(',\n');let full='const DEFAULT_PRODUCTS=[\n'+txt+'\n];';let d=document.createElement('div');d.style='position:fixed;inset:10px;background:#000;border:2px solid #D4AF37;z-index:999;padding:12px;overflow:auto';d.innerHTML='<b style="color:#D4AF37">Hold this text, Select All, Copy am</b><br><textarea id="copyBox" style="width:100%;height:300px;background:#222;color:#fff">'+full+'</textarea><br><button onclick="document.getElementById(\'copyBox\').select();document.execCommand(\'copy\');alert(\'Copied! Now paste am for GitHub\')">COPY AM</button> <button onclick="this.parentElement.remove()" class="ghost">Close</button>';document.body.appendChild(d);document.getElementById('copyBox').select();}
+function listA(){document.getElementById('alist').innerHTML=P.map((x,i)=>`<p>${x.n} - ₦${x.p} - ${x.cat||'Daily Use'} - ${x.st||'In Stock'} - ⭐ ${x.stars||0} <button onclick="delP(${i})">Delete</button></p>`).join('')}
+function exportProducts(){let txt=P.map(x=>`{n:${JSON.stringify(x.n)},p:${x.p},img:${JSON.stringify(x.img)},stars:${x.stars||0},sold:0,st:${JSON.stringify(x.st||'In Stock')},cat:${JSON.stringify(x.cat||'Daily Use')}}`).join(',\n');let full='const DEFAULT_PRODUCTS=[\n'+txt+'\n];';let d=document.createElement('div');d.style='position:fixed;inset:10px;background:#000;border:2px solid #D4AF37;z-index:999;padding:12px;overflow:auto';d.innerHTML='<b style="color:#D4AF37">Hold this text, Select All, Copy am</b><br><textarea id="copyBox" style="width:100%;height:300px;background:#222;color:#fff">'+full+'</textarea><br><button onclick="document.getElementById(\'copyBox\').select();document.execCommand(\'copy\');alert(\'Copied! Now paste am for GitHub\')">COPY AM</button> <button onclick="this.parentElement.remove()" class="ghost">Close</button>';document.body.appendChild(d);document.getElementById('copyBox').select();}
 function rateStar(i){P[i].stars=(P[i].stars||0)+1;save();render();}
-function addToCart(i){cart.push(P[i]);P[i].sold=(P[i].sold||0)+1;save();render();}
+function addToCart(i){cart.push(P[i]);save();render();}
 function stockBadge(st){if(st=='Pre-Order')return `<span class="stock stock-pre">📦 Pre-Order - Order First</span>`;if(st=='New Arrival')return `<span class="stock stock-new">🆕 New Arrival</span>`;return `<span class="stock stock-in">✅ In Stock</span>`;}
 function render(){renderCats();let q=(document.getElementById('q').value||'').toLowerCase();let L=P.filter(x=>{if(onlyFav && !F.includes(x.n)) return false;if(activeCat!='All' && x.cat!=activeCat) return false;return x.n.toLowerCase().includes(q);});document.getElementById('fc').innerText=F.length;document.getElementById('cc').innerText=cart.length;document.getElementById('grid').innerHTML=L.map((x)=>{let i=P.indexOf(x);let btn;if(x.st=='Pre-Order'){btn=`<button style="background:#ff9d00" onclick="window.open('https://wa.me/2348103728199?text='+encodeURIComponent('Hello VELOURA, I want to Pre-Order: ${x.n} - ₦${x.p} - FULL PAYMENT BEFORE DELIVERY'))">📦 Pre-Order on WhatsApp</button>`;}else if(x.st=='New Arrival'){btn=`<button style="background:#FFD700" onclick="window.open('https://wa.me/2348103728199?text='+encodeURIComponent('Hello VELOURA, I want to RESERVE this New Arrival: ${x.n} - ₦${x.p} - FULL PAYMENT BEFORE DELIVERY'))">🔔 Reserve Now</button>`;}else{btn=`<button onclick="addToCart(${i})">Add to Cart</button>`;}let deliveryText=x.st=='Pre-Order'?'📦 Pre-Order - Arrives in 2-3 Days':x.st=='New Arrival'?'🆕 New Arrival - Reserve Before It Finishes':'⚡ Fast Worldwide Delivery';return `<div class="card">${x.img.includes('data:video')||x.img.includes('.mp4')?`<video src="${x.img}" controls muted playsinline></video>`:`<img src="${x.img}">`}<div class="p"><b>${x.n}</b><br><b>₦${x.p}</b><br><span class="cat-tag">${x.cat||'Daily Use'}</span><br>${stockBadge(x.st)}<br><span class="pod">💳 Full Payment Before Delivery</span><br><span class="delivery">${deliveryText}</span><br><button class="star-btn" onclick="rateStar(${i})">⭐ ${x.stars||0} - Tap to Rate</button><br>${btn}</div></div>`;}).join('')||'<p>No product yet. Add product for Admin.</p>';}
 render();
