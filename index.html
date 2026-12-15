@@ -58,11 +58,12 @@ input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%
 <p style="font-size:11px;color:#aaa">After you add product, press COPY FOR GITHUB, then paste am inside your index.html where you see DEFAULT_PRODUCTS, then upload to GitHub. Use Image Link only.</p>
 <button class="ghost" onclick="hide('adminM')">Close</button><div id="alist"></div></div></div>
 <script>
-  const SP_KEY='sp19';
+  const SP_KEY='sp20';
   try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k && k.indexOf('sp')==0 && k!=SP_KEY){localStorage.removeItem(k);i--;}}}catch(e){}
   const CATS=["All","Bags","Daily Use","Home Appliances","Kitchen Essentials","Gadgets","Beauty and Care","Fashion & Clothing"];
   let activeCat="All";
   const DEFAULT_PRODUCTS=[
+{n:"Original Polo 5XL",p:10000,img"https://i.ibb.co/rGyzj8rq/IMG-20261215-WA0031.jpg",stars:50:,sold:0,"New Arrival",cat:"Fashion & Clothing"},
 {n:"Believe polo white 2XL",p:13500,img:"https://i.ibb.co/zHSsrFzD/IMG-20261215-WA0050.jpg",stars:50,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
 {n:"Travis Scott Polo Pink 5XL",p:9000,img:"https://i.ibb.co/vvM0q3CJ/IMG-20261215-WA0042.jpg",stars:50,sold:0,st:"New Arrival",cat:"Fashion & Clothing"},
 {n:"Selfie Stick Tripod R7-L 1.7",p:6500,img:"https://i.ibb.co/PUT-YOUR-LINK-HERE",stars:40,sold:0,st:"New Arrival",cat:"Gadgets"},
