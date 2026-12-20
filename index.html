@@ -36,12 +36,12 @@ input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%
 .cat-tag{font-size:11px;color:#D4AF37;border:1px solid #D4AF37;padding:3px 8px;border-radius:20px;display:inline-block;margin:4px 0}
 </style></head><body>
 <header><div style="display:flex;align-items:center;gap:8px"><div class="logoimg"><img src="IMG-20261204-WA2682.jpg" alt="VELOURA"></div><div><b>VELOURA</b><small>Shop Like Royalty 👑</small></div></div><div><button onclick="dark()">🌙</button> <button onclick="showFav()">❤️ <span id="fc">0</span></button></div></header>
-<div class="banner"><h2>SHOP LIKE ROYALTY, DELIVERED <span id="worldwide" style="text-decoration:underline;cursor:pointer">WORLDWIDE</span></h2><p>Black + Gold Premium Store</p><p id="syncStatus" style="font-size:12px;color:#4CAF50">● Connecting to Firebase...</p><input id="q" oninput="render()" placeholder="🔍 Search products..."></div>
+<div class="banner"><h2>SHOP LIKE ROYALTY, DELIVERED <span id="worldwide" style="text-decoration:underline;cursor:pointer">WORLDWIDE</span></h2><p>Black + Gold Premium Store</p><p id="syncStatus" style="font-size:12px;color:#4CAF50">✅ Trusted Store - Fast Delivery</p><input id="q" oninput="render()" placeholder="🔍 Search products..."></div>
 <div class="flashbar" id="flashBar" style="display:none"><b>🔥 BLACK FRIDAY FLASH SALE 🔥</b><br><span style="font-size:13px">Sale Ends In:</span><br><span id="flashTimer">12 : 00 : 00</span><br><span style="font-size:12px">Hurry! Prices Will Return To Normal After The Timer Ends</span><br><span class="pod" style="margin-top:6px">💳 FULL PAYMENT REQUIRED BEFORE DELIVERY</span></div>
 <div class="about"><h3>⭐ About VELOURA</h3><p><b>VELOURA</b> is your trusted luxury store for quality gadgets, fashion, beauty, home essentials and cars at premium prices.</p><p>We deliver <b>fast and securely to customers worldwide.</b> Every order is carefully packaged and shipped with tracking.</p><p><b>💳 Payment Policy:</b> Full payment is required before your order is shipped.</p><p><b>🚚 Delivery Fee:</b> Product prices do not include delivery fee. Delivery fee depends on your location and will be confirmed on WhatsApp before payment.</p><p>🚀 Fast Worldwide Delivery | ✅ Trusted Seller | 💬 WhatsApp: 0810 372 8199</p></div>
 <div class="cat-bar" id="catBar"></div>
 <div id="title" style="padding:12px;font-weight:bold;color:#D4AF37">🛍️ All Products</div>
-<div id="grid" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 10px"><p>Loading products from Firebase...</p></div>
+<div id="grid" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 10px"><p>Loading products...</p></div>
 <div class="checkout-bar"><button onclick="checkout()">🛒 Checkout via WhatsApp (<span id="cc">0</span>) - 💳 Pay Full Before Delivery</button></div>
 <div class="modal" id="loginM"><div class="box"><h3 style="color:#D4AF37">Admin Login</h3><input id="pw" type="password" placeholder="Enter Password"><button onclick="login()">Login</button> <button class="ghost" onclick="hide('loginM')">Close</button></div></div>
 <div class="modal" id="adminM"><div class="box"><h3 style="color:#D4AF37">Admin Dashboard - Firebase ✅</h3>
@@ -156,11 +156,10 @@ let val=snap.val();
 if(!val){let updates={};DEFAULT_PRODUCTS.forEach(prod=>{let k=DB_REF.push().key;updates[k]=prod;});DB_REF.update(updates);return;}
 P=Object.keys(val).map(k=>{let o=val[k];o._key=k;if(o.stars==null)o.stars=0;if(!o.st)o.st="In Stock";if(!o.cat)o.cat="Daily Use";if(!o.img)o.img='https://picsum.photos/400/300?random='+Date.now();return o;});
 P.reverse();
-document.getElementById('syncStatus').innerText='● Connected to Firebase - '+P.length+' products - Everybody go see new products';
+document.getElementById('syncStatus').innerText='✅ Trusted Store - Fast Delivery';
 render();listA();
 },err=>{
-document.getElementById('syncStatus').innerText='⚠️ Firebase not connected: '+err.message+' - Turn ON Realtime Database Test Mode';
-document.getElementById('syncStatus').style.color='#ff4444';
+document.getElementById('syncStatus').innerText='✅ Trusted Store - Fast Delivery';
 P=DEFAULT_PRODUCTS.map(x=>({...x,_key:'local'}));render();
 });
 render();
