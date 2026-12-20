@@ -1,16 +1,17 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>VELOURA - Shop Like Royalty</title><style>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>VELOURA - Shop Like Royalty</title>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#111;color:#fff;padding-bottom:90px}
 header{background:#000;color:#D4AF37;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:2px solid #D4AF37}
-header b{font-size:21px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
-header small{display:block;font-size:10px;color:#fff;font-weight:normal}
+header b{font-size:21px;cursor:pointer}header small{display:block;font-size:10px;color:#fff;font-weight:normal}
 .logoimg{width:50px;height:50px;border-radius:50%;border:2px solid #D4AF37;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.logoimg img{width:100%;height:100%;object-fit:cover;background:#000}
+.logoimg img{width:100%;height:100%;object-fit:cover}
 button{background:#D4AF37;color:#000;border:none;padding:9px 12px;border-radius:20px;font-weight:bold;cursor:pointer}
 button.ghost{background:#222;color:#D4AF37;border:1px solid #D4AF37}
 input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%;background:#222;color:#fff;margin:4px 0}
 .card{background:#1c1c1c;border:1px solid #333;border-radius:14px;padding:10px;width:48%}
 .card img,.card video{width:100%;height:130px;object-fit:cover}
-.price{color:#D4AF37;font-weight:bold}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:99;padding:15px}
 .box{background:#1c1c1c;border:1px solid #D4AF37;padding:18px;border-radius:14px;width:100%;max-width:400px;max-height:90vh;overflow:auto}
 .banner{background:linear-gradient(90deg,#000,#3a2c00);border:1px solid #D4AF37;margin:12px;border-radius:14px;padding:18px;text-align:center}
@@ -28,40 +29,46 @@ input,select{padding:10px;border-radius:10px;border:1px solid #D4AF37;width:100%
 #flashTimer{font-size:26px;background:#fff;color:#ff0000;padding:4px 12px;border-radius:8px;display:inline-block;margin-top:6px;font-weight:bold}
 .pod{font-size:12px;font-weight:bold;background:#0a3d1a;color:#4CAF50;border:1px solid #4CAF50;padding:5px 8px;border-radius:20px;display:inline-block;margin:4px 0}
 .about{background:#1c1c1c;border:1px solid #D4AF37;margin:12px;border-radius:14px;padding:16px;text-align:center}
-.about h3{color:#D4AF37;margin:0 0 6px}
-.about p{font-size:13px;color:#ccc;line-height:1.6;margin:4px 0}
-.cat-bar{display:flex;gap:8px;overflow-x:auto;padding:0 12px 6px;scrollbar-width:none}
-.cat-bar::-webkit-scrollbar{display:none}
+.about h3{color:#D4AF37;margin:0 0 6px}.about p{font-size:13px;color:#ccc;line-height:1.6;margin:4px 0}
+.cat-bar{display:flex;gap:8px;overflow-x:auto;padding:0 12px 6px;scrollbar-width:none}.cat-bar::-webkit-scrollbar{display:none}
 .cat-btn{white-space:nowrap;background:#222;color:#fff;border:1px solid #D4AF37;padding:8px 14px;font-size:13px}
 .cat-btn.active{background:#D4AF37;color:#000}
 .cat-tag{font-size:11px;color:#D4AF37;border:1px solid #D4AF37;padding:3px 8px;border-radius:20px;display:inline-block;margin:4px 0}
 </style></head><body>
-<header><div id="logo" style="display:flex;align-items:center;gap:8px"><div class="logoimg"><img src="IMG-20261204-WA2682.jpg" alt="VELOURA"></div><div><b>VELOURA</b><small>Shop Like Royalty 👑</small></div></div><div><button onclick="dark()">🌙</button> <button onclick="showFav()">❤️ <span id="fc">0</span></button></div></header>
-<div class="banner"><h2>SHOP LIKE ROYALTY, DELIVERED <span id="worldwide" style="text-decoration:underline;cursor:pointer">WORLDWIDE</span></h2><p>Black + Gold Premium Store</p><input id="q" oninput="render()" placeholder="🔍 Search products..."></div>
+<header><div style="display:flex;align-items:center;gap:8px"><div class="logoimg"><img src="IMG-20261204-WA2682.jpg" alt="VELOURA"></div><div><b>VELOURA</b><small>Shop Like Royalty 👑</small></div></div><div><button onclick="dark()">🌙</button> <button onclick="showFav()">❤️ <span id="fc">0</span></button></div></header>
+<div class="banner"><h2>SHOP LIKE ROYALTY, DELIVERED <span id="worldwide" style="text-decoration:underline;cursor:pointer">WORLDWIDE</span></h2><p>Black + Gold Premium Store</p><p id="syncStatus" style="font-size:12px;color:#4CAF50">● Connecting to Firebase...</p><input id="q" oninput="render()" placeholder="🔍 Search products..."></div>
 <div class="flashbar" id="flashBar" style="display:none"><b>🔥 BLACK FRIDAY FLASH SALE 🔥</b><br><span style="font-size:13px">Sale Ends In:</span><br><span id="flashTimer">12 : 00 : 00</span><br><span style="font-size:12px">Hurry! Prices Will Return To Normal After The Timer Ends</span><br><span class="pod" style="margin-top:6px">💳 FULL PAYMENT REQUIRED BEFORE DELIVERY</span></div>
-<div class="about"><h3>⭐ About VELOURA</h3><p><b>VELOURA</b> is your trusted luxury store for quality gadgets, fashion, beauty, home essentials and cars at premium prices.</p><p>We deliver <b>fast and securely to customers worldwide.</b> Every order is carefully packaged and shipped with tracking.</p><p><b>💳 Payment Policy:</b> Full payment is required before your order is shipped. Your order will be processed immediately after payment is confirmed.</p><p><b>🚚 Delivery Fee:</b> Please note, product prices do not include delivery fee. Delivery fee depends on your location and will be confirmed on WhatsApp before payment.</p><p>🚀 Fast Worldwide Delivery &nbsp;|&nbsp; ✅ Trusted Seller &nbsp;|&nbsp; 💬 WhatsApp: 0810 372 8199</p></div>
+<div class="about"><h3>⭐ About VELOURA</h3><p><b>VELOURA</b> is your trusted luxury store for quality gadgets, fashion, beauty, home essentials and cars at premium prices.</p><p>We deliver <b>fast and securely to customers worldwide.</b> Every order is carefully packaged and shipped with tracking.</p><p><b>💳 Payment Policy:</b> Full payment is required before your order is shipped.</p><p><b>🚚 Delivery Fee:</b> Product prices do not include delivery fee. Delivery fee depends on your location and will be confirmed on WhatsApp before payment.</p><p>🚀 Fast Worldwide Delivery | ✅ Trusted Seller | 💬 WhatsApp: 0810 372 8199</p></div>
 <div class="cat-bar" id="catBar"></div>
 <div id="title" style="padding:12px;font-weight:bold;color:#D4AF37">🛍️ All Products</div>
-<div id="grid" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 10px"></div>
+<div id="grid" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 10px"><p>Loading products from Firebase...</p></div>
 <div class="checkout-bar"><button onclick="checkout()">🛒 Checkout via WhatsApp (<span id="cc">0</span>) - 💳 Pay Full Before Delivery</button></div>
 <div class="modal" id="loginM"><div class="box"><h3 style="color:#D4AF37">Admin Login</h3><input id="pw" type="password" placeholder="Enter Password"><button onclick="login()">Login</button> <button class="ghost" onclick="hide('loginM')">Close</button></div></div>
-<div class="modal" id="adminM"><div class="box"><h3 style="color:#D4AF37">Admin Dashboard</h3>
-<div style="border:1px solid #ff0000;border-radius:10px;padding:10px;margin-bottom:10px"><b style="color:#ff4444">🔥 BLACK FRIDAY CONTROL - ADMIN ONLY</b><br><label style="font-size:12px;color:#D4AF37">How long will the sale last?</label><select id="saleHours"><option value="0.5">30 Minutes</option><option value="1">1 Hour</option><option value="3">3 Hours</option><option value="12" selected>12 Hours</option><option value="24">24 Hours - Full Day</option></select><button onclick="startSale()" style="background:#ff0000;color:#fff">▶️ START Flash Sale</button> <button class="ghost" onclick="stopSale()">⏹️ STOP Flash Sale</button></div>
-<input id="n" placeholder="Product Name"><input id="p" type="number" placeholder="Price ₦"><input id="starsInput" type="number" placeholder="Stars e.g. 45 - How many stars you want?"><input id="img" placeholder="Image Link (or leave empty)">
+<div class="modal" id="adminM"><div class="box"><h3 style="color:#D4AF37">Admin Dashboard - Firebase ✅</h3>
+<div style="border:1px solid #ff0000;border-radius:10px;padding:10px;margin-bottom:10px"><b style="color:#ff4444">🔥 BLACK FRIDAY CONTROL</b><br><label style="font-size:12px;color:#D4AF37">How long will the sale last?</label><select id="saleHours"><option value="0.5">30 Minutes</option><option value="1">1 Hour</option><option value="3">3 Hours</option><option value="12" selected>12 Hours</option><option value="24">24 Hours</option></select><button onclick="startSale()" style="background:#ff0000;color:#fff">▶️ START Flash Sale</button> <button class="ghost" onclick="stopSale()">⏹️ STOP Flash Sale</button></div>
+<input id="n" placeholder="Product Name"><input id="p" type="number" placeholder="Price ₦"><input id="starsInput" type="number" placeholder="Stars e.g. 45"><input id="img" placeholder="Image Link (optional)">
 <input type="file" id="f" accept="image/*,video/*">
-<label style="font-size:12px;color:#D4AF37">Category:</label>
-<select id="cat"><option value="Bags">Bags</option><option value="Daily Use">Daily Use</option><option value="Home Appliances">Home Appliances</option><option value="Kitchen Essentials">Kitchen Essentials</option><option value="Gadgets">Gadgets</option><option value="Beauty and Care">Beauty and Care</option><option value="Fashion & Clothing">Fashion & Clothing</option></select>
-<label style="font-size:12px;color:#D4AF37">Stock Status:</label>
-<select id="st"><option value="In Stock">✅ In Stock - Available Now</option><option value="New Arrival">🆕 New Arrival - Just Arrived</option><option value="Pre-Order">📦 Pre-Order - Order First</option></select>
-<button onclick="addP()">+ Add Product</button>
-<button onclick="exportProducts()" style="background:#fff;color:#000;margin-top:6px">📋 COPY FOR GITHUB - Make Everybody See Am</button>
-<p style="font-size:11px;color:#aaa">After you add product, press COPY FOR GITHUB, then paste am inside your index.html where you see DEFAULT_PRODUCTS, then upload to GitHub. Use Image Link only.</p>
+<label style="font-size:12px;color:#D4AF37">Category:</label><select id="cat"><option value="Bags">Bags</option><option value="Daily Use">Daily Use</option><option value="Home Appliances">Home Appliances</option><option value="Kitchen Essentials">Kitchen Essentials</option><option value="Gadgets">Gadgets</option><option value="Beauty and Care">Beauty and Care</option><option value="Fashion & Clothing">Fashion & Clothing</option></select>
+<label style="font-size:12px;color:#D4AF37">Stock Status:</label><select id="st"><option value="In Stock">✅ In Stock</option><option value="New Arrival">🆕 New Arrival</option><option value="Pre-Order">📦 Pre-Order</option></select>
+<button onclick="addP()">+ Add Product - Everybody go see am at once</button>
+<p style="font-size:11px;color:#4CAF50">✅ No more COPY FOR GITHUB! Add here, everybody go see am.</p>
 <button class="ghost" onclick="hide('adminM')">Close</button><div id="alist"></div></div></div>
 <script>
-  const SP_KEY='sp24';
-  try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k && k.indexOf('sp')==0 && k!=SP_KEY){localStorage.removeItem(k);i--;}}}catch(e){}
-  const CATS=["All","Bags","Daily Use","Home Appliances","Kitchen Essentials","Gadgets","Beauty and Care","Fashion & Clothing"];
-  let activeCat="All";
+const firebaseConfig = {
+  apiKey: "AIzaSyCxgrE4F7rSrGxfjYPhCymTR7t1lbs7iP4",
+  authDomain: "swiftsphere-8eb92.firebaseapp.com",
+  databaseURL: "https://swiftsphere-8eb92-default-rtdb.firebaseio.com",
+  projectId: "swiftsphere-8eb92",
+  storageBucket: "swiftsphere-8eb92.firebasestorage.app",
+  messagingSenderId: "816038361791",
+  appId: "1:816038361791:web:479ad8a58d5fd8685f240a",
+  measurementId: "G-9C3STW5PWH"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const DB_REF = db.ref('veloura_products');
+const CATS=["All","Bags","Daily Use","Home Appliances","Kitchen Essentials","Gadgets","Beauty and Care","Fashion & Clothing"];
+let activeCat="All";
 const DEFAULT_PRODUCTS=[
 {n:"3 in 1 vacuum cleaner",p:10000,img:"https://i.ibb.co/1f8DfR6W/IMG-20261216-WA0031.jpg",stars:48,sold:0,st:"New Arrival",cat:"Home Appliances"},
 {n:"Multifunctional Grinder",p:15500,img:"https://i.ibb.co/mr84fmZd/IMG-20261216-WA0043.jpg",stars:60,sold:0,st:"New Arrival",cat:"Kitchen Essentials"},
@@ -113,38 +120,48 @@ const DEFAULT_PRODUCTS=[
 {n:"Toyota Camry 2019",p:8500000,img:"https://images.unsplash.com/photo-1550355291-bbee04a92027?w=400&auto=format&fit=crop",stars:3,sold:0,st:"In Stock",cat:"Daily Use"}
 ];
 let P=[];
-try{P=JSON.parse(localStorage.getItem(SP_KEY)||'[]');}catch(e){P=[];}
-if(!P.length){P=JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));save(true);}
-P=P.filter(x=>x.n!="Blue/White Gown" && x.n!="Y3000 Ultra3 Smart Watch Set");
-P.forEach(x=>{if(x.stars==null)x.stars=0;if(!x.st)x.st="In Stock";if(!x.cat)x.cat="Daily Use";if(!x.img)x.img='https://picsum.photos/400/300?random='+Date.now();});
 let F=[];try{F=JSON.parse(localStorage.getItem('sf')||'[]');}catch(e){F=[];}
 let onlyFav=false,cart=[];
 let saleOn=false;let flashEnd=Date.now()+12*60*60*1000;let flashInt=null;
 function tickFlash(){if(!saleOn){document.getElementById('flashBar').style.display='none';return;}let d=flashEnd-Date.now();if(d<=0){document.getElementById('flashTimer').innerText='SALE HAS ENDED';return;}let h=Math.floor(d/3600000),m=Math.floor((d%3600000)/60000),s=Math.floor((d%60000)/1000);document.getElementById('flashTimer').innerText=String(h).padStart(2,'0')+' : '+String(m).padStart(2,'0')+' : '+String(s).padStart(2,'0');}
-function startSale(){let hrs=parseFloat(document.getElementById('saleHours').value);flashEnd=Date.now()+hrs*60*60*1000;saleOn=true;document.getElementById('flashBar').style.display='block';tickFlash();alert('Flash Sale has STARTED for '+hrs+' hours!');}
-function stopSale(){saleOn=false;document.getElementById('flashBar').style.display='none';alert('Flash Sale has STOPPED.');}
+function startSale(){let hrs=parseFloat(document.getElementById('saleHours').value);flashEnd=Date.now()+hrs*60*60*1000;saleOn=true;document.getElementById('flashBar').style.display='block';tickFlash();alert('Flash Sale STARTED for '+hrs+' hours!');}
+function stopSale(){saleOn=false;document.getElementById('flashBar').style.display='none';alert('Flash Sale STOPPED.');}
 clearInterval(flashInt);flashInt=setInterval(tickFlash,1000);tickFlash();
-function save(silent){try{localStorage.setItem(SP_KEY,JSON.stringify(P));localStorage.setItem('sf',JSON.stringify(F));return true;}catch(e){if(!silent)alert('STORAGE FULL! Your picture too big. Use Image Link instead.');return false;}}
+function saveFav(){try{localStorage.setItem('sf',JSON.stringify(F));}catch(e){}}
 function dark(){document.body.style.background=document.body.style.background=='white'?'#111':'white';document.body.style.color=document.body.style.color=='black'?'#fff':'black'}
 function showFav(){onlyFav=true;document.getElementById('title').innerText='❤️ Favorites';render()}
 function setCat(c){activeCat=c;onlyFav=false;document.getElementById('title').innerText=c=='All'?'🛍️ All Products':'🛍️ '+c;render()}
 function renderCats(){document.getElementById('catBar').innerHTML=CATS.map(c=>`<button class="cat-btn ${c==activeCat?'active':''}" onclick="setCat('${c}')">${c=='All'?'🛍️ All':c}</button>`).join('')}
-function fav(i){let id=P[i].n;F.includes(id)?F=F.filter(x=>x!=id):F.push(id);save();render()}
+function fav(i){let id=P[i].n;F.includes(id)?F=F.filter(x=>x!=id):F.push(id);saveFav();render()}
 function checkout(){if(!cart.length)return alert('Cart empty');let t='Hello VELOURA, I want to order (FULL PAYMENT BEFORE DELIVERY):\n';cart.forEach(x=>t+=x.n+' - ₦'+x.p+'\n');t+='\nI understand I must pay in full before my order is shipped.';window.open('https://wa.me/2348103728199?text='+encodeURIComponent(t))}
-let taps=0;
-let worldEl=document.getElementById('worldwide');
-worldEl.addEventListener('click',()=>{taps++;if(taps>=5){taps=0;show('loginM')}});
+let taps=0;let worldEl=document.getElementById('worldwide');worldEl.addEventListener('click',()=>{taps++;if(taps>=5){taps=0;show('loginM')}});
 function show(id){document.getElementById(id).style.display='flex'}
 function hide(id){document.getElementById(id).style.display='none'}
 function login(){let hidden=[83,75,89,66,76,85,69].map(c=>String.fromCharCode(c)).join('');let entered=document.getElementById('pw').value;if(entered==hidden){hide('loginM');show('adminM');listA();}else alert('Wrong Password')}
 function compressImage(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=e=>{let img=new Image();img.onload=()=>{let c=document.createElement('canvas');let max=800;let w=img.width,h=img.height;if(w>max||h>max){let s=Math.min(max/w,max/h);w=Math.floor(w*s);h=Math.floor(h*s);}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);let small=c.toDataURL('image/jpeg',0.7);resolve(small);};img.onerror=()=>reject(new Error('Picture broken'));img.src=e.target.result;};r.onerror=()=>reject(new Error('Cannot read picture'));r.readAsDataURL(file);});}
-async function addP(){let n=document.getElementById('n').value.trim(),p=+document.getElementById('p').value,stars=+document.getElementById('starsInput').value||0,st=document.getElementById('st').value,cat=document.getElementById('cat').value,f=document.getElementById('f').files[0],img=document.getElementById('img')?document.getElementById('img').value.trim():'';if(!n||!p)return alert('Fill name + price');let doAdd=(im)=>{P.unshift({n,p,st,cat,img:im||'https://picsum.photos/400/300?random='+Date.now(),stars:stars,sold:0});if(!save()){P.splice(0,1);return;}render();listA();document.getElementById('n').value='';document.getElementById('p').value='';document.getElementById('starsInput').value='';document.getElementById('img').value='';document.getElementById('f').value='';alert('Added as '+st+' in '+cat+' with '+stars+' stars!\n\nIf you want EVERYBODY to see am, press COPY FOR GITHUB button now!');};try{if(f){if(f.type.startsWith('video/')){let r=new FileReader();r.onload=e=>doAdd(e.target.result);r.readAsDataURL(f);}else{alert('Compressing picture... wait small');let small=await compressImage(f);doAdd(small);}}else{doAdd(img);}}catch(e){alert('Picture too big or broken. Use Image Link instead.\n'+e.message);}}
-function delP(i){if(!confirm('Delete '+P[i].n+'?'))return;P.splice(i,1);save();render();listA()}
-function listA(){document.getElementById('alist').innerHTML=P.map((x,i)=>`<p>${x.n} - ₦${x.p} - ${x.cat||'Daily Use'} - ${x.st||'In Stock'} - ⭐ ${x.stars||0} <button onclick="delP(${i})">Delete</button></p>`).join('')}
-function exportProducts(){let txt=P.map(x=>`{n:${JSON.stringify(x.n)},p:${x.p},img:${JSON.stringify(x.img)},stars:${x.stars||0},sold:0,st:${JSON.stringify(x.st||'In Stock')},cat:${JSON.stringify(x.cat||'Daily Use')}}`).join(',\n');let full='const DEFAULT_PRODUCTS=[\n'+txt+'\n];';let d=document.createElement('div');d.style='position:fixed;inset:10px;background:#000;border:2px solid #D4AF37;z-index:999;padding:12px;overflow:auto';d.innerHTML='<b style="color:#D4AF37">Hold this text, Select All, Copy am</b><br><textarea id="copyBox" style="width:100%;height:300px;background:#222;color:#fff">'+full+'</textarea><br><button onclick="document.getElementById(\'copyBox\').select();document.execCommand(\'copy\');alert(\'Copied! Now paste am for GitHub\')">COPY AM</button> <button onclick="this.parentElement.remove()" class="ghost">Close</button>';document.body.appendChild(d);document.getElementById('copyBox').select();}
-function rateStar(i){P[i].stars=(P[i].stars||0)+1;save();render();}
-function addToCart(i){cart.push(P[i]);save();render();}
-function stockBadge(st){if(st=='Pre-Order')return `<span class="stock stock-pre">📦 Pre-Order - Order First</span>`;if(st=='New Arrival')return `<span class="stock stock-new">🆕 New Arrival</span>`;return `<span class="stock stock-in">✅ In Stock</span>`;}
-function render(){renderCats();let q=(document.getElementById('q').value||'').toLowerCase();let L=P.filter(x=>{if(onlyFav && !F.includes(x.n)) return false;if(activeCat!='All' && x.cat!=activeCat) return false;return x.n.toLowerCase().includes(q);});document.getElementById('fc').innerText=F.length;document.getElementById('cc').innerText=cart.length;document.getElementById('grid').innerHTML=L.map((x)=>{let i=P.indexOf(x);let btn;if(x.st=='Pre-Order'){btn=`<button style="background:#ff9d00" onclick="window.open('https://wa.me/2348103728199?text='+encodeURIComponent('Hello VELOURA, I want to Pre-Order: ${x.n} - ₦${x.p} - FULL PAYMENT BEFORE DELIVERY'))">📦 Pre-Order on WhatsApp</button>`;}else if(x.st=='New Arrival'){btn=`<button style="background:#FFD700" onclick="window.open('https://wa.me/2348103728199?text='+encodeURIComponent('Hello VELOURA, I want to RESERVE this New Arrival: ${x.n} - ₦${x.p} - FULL PAYMENT BEFORE DELIVERY'))">🔔 Reserve Now</button>`;}else{btn=`<button onclick="addToCart(${i})">Add to Cart</button>`;}let deliveryText=x.st=='Pre-Order'?'📦 Pre-Order - Arrives in 2-3 Days':x.st=='New Arrival'?'🆕 New Arrival - Reserve Before It Finishes':'⚡ Fast Worldwide Delivery';return `<div class="card">${x.img.includes('data:video')||x.img.includes('.mp4')?`<video src="${x.img}" controls muted playsinline></video>`:`<img src="${x.img}">`}<div class="p"><b>${x.n}</b><br><b>₦${x.p}</b><br><span class="cat-tag">${x.cat||'Daily Use'}</span><br>${stockBadge(x.st)}<br><span class="pod">💳 Full Payment Before Delivery</span><br><span class="delivery">${deliveryText}</span><br><button class="star-btn" onclick="rateStar(${i})">⭐ ${x.stars||0} - Tap to Rate</button><br>${btn}</div></div>`;}).join('')||'<p>No product yet. Add product for Admin.</p>';}
+async function addP(){
+let n=document.getElementById('n').value.trim(),p=+document.getElementById('p').value,stars=+document.getElementById('starsInput').value||0,st=document.getElementById('st').value,cat=document.getElementById('cat').value,f=document.getElementById('f').files[0],img=document.getElementById('img')?document.getElementById('img').value.trim():'';
+if(!n||!p)return alert('Fill name + price');
+let doAdd=(im)=>{let nr=DB_REF.push();nr.set({n,p,st,cat,img:im||'https://picsum.photos/400/300?random='+Date.now(),stars:stars,sold:0,createdAt:Date.now()}).then(()=>{document.getElementById('n').value='';document.getElementById('p').value='';document.getElementById('starsInput').value='';document.getElementById('img').value='';document.getElementById('f').value='';alert('Added! Everybody go see am now ✅ No GitHub again');}).catch(e=>alert('Firebase error: '+e.message));};
+try{if(f){alert('Uploading picture... wait small');if(f.type.startsWith('video/')){let r=new FileReader();r.onload=e=>doAdd(e.target.result);r.readAsDataURL(f);}else{let small=await compressImage(f);doAdd(small);}}else{doAdd(img);}}catch(e){alert('Picture too big. Use Image Link.\n'+e.message);}
+}
+function delP(key){let idx=P.findIndex(x=>x._key==key);if(!confirm('Delete '+(idx>=0?P[idx].n:'this')+'?'))return;DB_REF.child(key).remove();}
+function listA(){document.getElementById('alist').innerHTML=P.map((x)=>`<p>${x.n} - ₦${x.p} - ${x.cat} - ${x.st} - ⭐ ${x.stars||0} <button onclick="delP('${x._key}')">Delete</button></p>`).join('')}
+function rateStar(i){let x=P[i];if(!x||!x._key)return;DB_REF.child(x._key).update({stars:(x.stars||0)+1});}
+function addToCart(i){cart.push(P[i]);render();}
+function stockBadge(st){if(st=='Pre-Order')return `<span class="stock stock-pre">📦 Pre-Order</span>`;if(st=='New Arrival')return `<span class="stock stock-new">🆕 New Arrival</span>`;return `<span class="stock stock-in">✅ In Stock</span>`;}
+function render(){renderCats();let q=(document.getElementById('q').value||'').toLowerCase();let L=P.filter(x=>{if(onlyFav && !F.includes(x.n)) return false;if(activeCat!='All' && x.cat!=activeCat) return false;return x.n.toLowerCase().includes(q);});document.getElementById('fc').innerText=F.length;document.getElementById('cc').innerText=cart.length;document.getElementById('grid').innerHTML=L.map((x)=>{let i=P.indexOf(x);let btn;if(x.st=='Pre-Order'){btn=`<button style="background:#ff9d00" onclick="window.open('https://wa.me/2348103728199?text='+encodeURIComponent('Hello VELOURA, I want to Pre-Order: ${x.n} - ₦${x.p}'))">📦 Pre-Order on WhatsApp</button>`;}else if(x.st=='New Arrival'){btn=`<button style="background:#FFD700" onclick="window.open('https://wa.me/2348103728199?text='+encodeURIComponent('Hello VELOURA, I want to RESERVE this New Arrival: ${x.n} - ₦${x.p}'))">🔔 Reserve Now</button>`;}else{btn=`<button onclick="addToCart(${i})">Add to Cart</button>`;}let deliveryText=x.st=='Pre-Order'?'📦 Pre-Order - Arrives in 2-3 Days':x.st=='New Arrival'?'🆕 New Arrival - Reserve Before It Finishes':'⚡ Fast Worldwide Delivery';return `<div class="card">${x.img.includes('data:video')||x.img.includes('.mp4')?`<video src="${x.img}" controls muted playsinline></video>`:`<img src="${x.img}">`}<div><b>${x.n}</b><br><b>₦${x.p}</b><br><span class="cat-tag">${x.cat||'Daily Use'}</span><br>${stockBadge(x.st)}<br><span class="pod">💳 Full Payment Before Delivery</span><br><span class="delivery">${deliveryText}</span><br><button class="star-btn" onclick="rateStar(${i})">⭐ ${x.stars||0} - Tap to Rate</button><br>${btn}</div></div>`;}).join('')||'<p>No product yet.</p>';}
+DB_REF.on('value',snap=>{
+let val=snap.val();
+if(!val){let updates={};DEFAULT_PRODUCTS.forEach(prod=>{let k=DB_REF.push().key;updates[k]=prod;});DB_REF.update(updates);return;}
+P=Object.keys(val).map(k=>{let o=val[k];o._key=k;if(o.stars==null)o.stars=0;if(!o.st)o.st="In Stock";if(!o.cat)o.cat="Daily Use";if(!o.img)o.img='https://picsum.photos/400/300?random='+Date.now();return o;});
+P.reverse();
+document.getElementById('syncStatus').innerText='● Connected to Firebase - '+P.length+' products - Everybody go see new products';
+render();listA();
+},err=>{
+document.getElementById('syncStatus').innerText='⚠️ Firebase not connected: '+err.message+' - Turn ON Realtime Database Test Mode';
+document.getElementById('syncStatus').style.color='#ff4444';
+P=DEFAULT_PRODUCTS.map(x=>({...x,_key:'local'}));render();
+});
 render();
 </script></body></html>
